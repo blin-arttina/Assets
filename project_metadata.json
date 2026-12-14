@@ -13,7 +13,7 @@
     "github.com/blin-arttina/Organizer-app"
   ],
   "note": "sha256 fingerprints prove each file is unchanged since this date.",
-  "file_count": 133,
+  "file_count": 134,
   "files": [
     {
       "path": ".github/workflows/build-android-apk.yml",
@@ -346,6 +346,11 @@
       "sha256": "fae8d4b75da6e21fd76cc84873f2f6248164220bffe979049f131b448e17a36c"
     },
     {
+      "path": "builds/web_site/README.txt",
+      "bytes": 140,
+      "sha256": "d79fafcbc411c3e8e5eeb323ab256d58e77baee241b62b5724e65c4afed98330"
+    },
+    {
       "path": "configuration/README.txt",
       "bytes": 130,
       "sha256": "56500907839dc2efec91594caf4b60d8e243aaafb4aa457518712ab603bdb0e9"
@@ -377,8 +382,8 @@
     },
     {
       "path": "scripts/build_web_site.sh",
-      "bytes": 2198,
-      "sha256": "179d265760ecce7590be3be6abd297f42c6f539549b0b4237c2c159b44729d0b"
+      "bytes": 2299,
+      "sha256": "f2829a61ece9bc1ceb0e9aff3c2373013072b423e0b558c99956e9efa19214c5"
     },
     {
       "path": "scripts/get_build_error.sh",

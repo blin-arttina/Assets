@@ -21,8 +21,9 @@ PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$PROJECT/builds/web_site"
 
 echo "Building website into: $OUT"
-rm -rf "$OUT"
 mkdir -p "$OUT"
+# Clear old website files but keep the folder's README.txt note
+find "$OUT" -mindepth 1 ! -name README.txt -delete
 
 # Web pages
 cp "$PROJECT"/source/web/*.html "$OUT/"
