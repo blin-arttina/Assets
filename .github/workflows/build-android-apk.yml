@@ -1,0 +1,43 @@
+# Assets Alert - Build the Android APK
+# Owner: Blind Art | Created: 2026-12-14 09:40:00 CST (America/Chicago)
+# Builds the app in source/android/AssetsAlert whenever the app code changes.
+# The finished APK appears under the "Actions" tab as "AssetsAlert-debug-APK".
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "source/android/**"
+      - ".github/workflows/build-android-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source/android/AssetsAlert
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # The project has no gradlew wrapper, so Gradle is installed directly.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AssetsAlert-debug-APK
+          path: source/android/AssetsAlert/app/build/outputs/apk/debug/app-debug.apk

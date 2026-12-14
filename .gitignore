@@ -1,2 +1,8 @@
-android/app/build.gradle.bak
-*.bak
+# Owner: Blind Art | Created: 2026-12-14 09:40 CST
+# Files that are made automatically and should not be saved in GitHub
+builds/web_site/*
+!builds/web_site/README.txt
+builds/apk/*.apk
+.gradle/
+**/build/
+local.properties

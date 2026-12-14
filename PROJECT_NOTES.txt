@@ -1,0 +1,79 @@
+ASSETS ALERT - PROJECT NOTES AND FILE CHECK REPORT
+Owner:   Blind Art
+Created: 2026-12-14 09:20:00 CST (America/Chicago)
+Status:  ACTIVE
+
+============================================================
+ONE REPOSITORY (since 2026-12-14)
+============================================================
+Everything for Assets Alert now lives in blin-arttina/Assets.
+- main branch ...... the whole organized project
+- gh-pages branch .. the website, rebuilt automatically from main
+The older repositories below were ARCHIVED (read-only, can be undone
+in each one's Settings). Their useful files are all in here.
+
+============================================================
+WHERE THESE FILES CAME FROM (GitHub account blin-arttina)
+============================================================
+- Assets ........................ pictures, video, NFT data, web pages,
+                                  contract, documents, old splash app
+- Alert_project ................. the Android app version that BUILDS
+- AssetsAlert-android-project ... an older copy of the app, from before the
+                                  build fixes (not used, see below)
+- alert ......................... older web app versions
+- Assets_alert .................. only a README (that is why the first
+                                  ZIP looked empty)
+- Alert_app ..................... empty
+
+============================================================
+FILE CHECK RESULTS
+============================================================
+GOOD - works:
+- All 12 pictures open correctly (7 NFT mice, 2 logos, splash, plus
+  2 animated emotes with 51 and 8 frames).
+- The video (A1 Skater Mouse, 10 seconds, 1920x1080, with sound) plays.
+- All 14 NFT data files are valid.
+- About This App (Word file) opens correctly.
+- Privacy policy is the same in every copy.
+- Android app: all code files are present, and every icon, color and
+  theme the app asks for exists. It has all four earlier build fixes.
+- No passwords or private keys are saved in any file.
+
+FIXED:
+- The website pages pointed to files that did not exist (logo.gif,
+  blind_art.gif, a1.PNG). They now point to the real logo.png,
+  blind_art.png and A1.png.
+- The web app file was misspelled "assrts_alert_web__app.hhtml". It is
+  now assets_alert_web_app.html, which matches the home page link.
+- The NFT data files for token numbers 1-7 pointed to 1.png ... 7.png.
+  They now use the code names (A1.png, A2.png ... S1.png), matching the
+  NFT showcase page and the other data files.
+- The Android app README said "has not been compiled". It now has an
+  update note at the top saying this version builds.
+- Pictures renamed to match your NFT naming rule
+  (for example A1_skater_mouse.png).
+- scripts/build_web_site.sh makes the website folder with the exact names
+  the pages expect. Every link was checked and works, except mint.html.
+
+PROBLEMS STILL OPEN (to-do):
+1. AssetsAlertNFT.sol is CUT OFF. It stops in the middle of a line at
+   line 65, before the mint functions and the main Assets Alert contract.
+   The full version needs to be found or rewritten before it can be used.
+   Renamed AssetsAlertNFT_INCOMPLETE.sol so nobody uses it by mistake.
+2. mint.html does not exist, but the home page and NFT showcase link to it.
+3. AssetsAlert-android-project (Dec 4) is the OLD version without the
+   build fixes and is missing some icons. Don't build from it.
+4. archives/old_scripts/setup_project.sh rebuilds the OLD version. Running
+   it would bring the build errors back. Don't run it.
+5. The admin page needs your NFT contract address on Polygon to mint.
+   The contract file is incomplete, so check which contract is actually
+   deployed before minting.
+
+============================================================
+LEFT OUT ON PURPOSE
+============================================================
+- About 5,550 Android build cache files (.gradle and build folders) from
+  the old splash app. They are made automatically and are not needed.
+- The duplicate older app copy (AssetsAlert-android-project).
+- A text file wrongly named .docx in Alert_project (the real Word file
+  is kept).

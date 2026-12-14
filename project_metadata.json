@@ -1,0 +1,665 @@
+{
+  "project": "Assets Alert",
+  "owner": "Blind Art",
+  "status": "ACTIVE",
+  "created": "2026-12-14T09:20:00-06:00",
+  "timezone": "America/Chicago",
+  "description": "Crypto and stock price alert app with alarm, website and mouse NFT collection.",
+  "sources": [
+    "github.com/blin-arttina/Assets",
+    "github.com/blin-arttina/Alert_project",
+    "github.com/blin-arttina/alert",
+    "github.com/blin-arttina/AssetsAlert-android-project"
+  ],
+  "note": "sha256 fingerprints prove each file is unchanged since this date.",
+  "file_count": 130,
+  "files": [
+    {
+      "path": ".github/workflows/build-android-apk.yml",
+      "bytes": 1224,
+      "sha256": "96b2fe9726815afca885c32f67b440b89af05366a2c6d22d671d75a65b5db203"
+    },
+    {
+      "path": ".github/workflows/publish-website.yml",
+      "bytes": 1256,
+      "sha256": "a18f6a19d4d11e84dd2d01828031bfe75b2789cfb50f9ca75defd786e928cc20"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 220,
+      "sha256": "79393b2fbf937810e41fb63c6c9e0aac942461f29b4cfa19ae87e6c535d117ec"
+    },
+    {
+      "path": "PROJECT_NOTES.txt",
+      "bytes": 4121,
+      "sha256": "d593bff6ac170c1a02e0cf91e0ce312d92fe867201d7e51294c749ca2285df48"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3312,
+      "sha256": "ae1783bf55f5ed0b86563a4e2f36a8f5b64f6c3a7e782da23a70588c64f29062"
+    },
+    {
+      "path": "USER_GUIDE.txt",
+      "bytes": 1990,
+      "sha256": "9df2b994c05cf0d2e9e680d2a38a73df93cbc702abe86d122583824731058147"
+    },
+    {
+      "path": "archives/README.txt",
+      "bytes": 438,
+      "sha256": "e3b4b465846861aa1f6656f2dd0625b9bf2f463ce7ff7efc4e3f8bdd1003b72b"
+    },
+    {
+      "path": "archives/old_android_splash_app/fade_in.xml",
+      "bytes": 253,
+      "sha256": "9e71ef501d220f55d4a9b4acdc5522e27c46b75fc4dfd8049995e423e90ac71f"
+    },
+    {
+      "path": "archives/old_android_splash_app/fade_out.xml",
+      "bytes": 283,
+      "sha256": "8c0bb61d3bded19d88936bafcab768ac0f76b960a39cb21ede40a7027c4a78ce"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/build.gradle",
+      "bytes": 438,
+      "sha256": "1585677293754d80a4be9192258ae49e01d24b5e053c6f30fc4cc87061f0d514"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/AndroidManifest.xml",
+      "bytes": 791,
+      "sha256": "27ca6c94d1ab103e2a8d6cd1584c63f7933bc84fa83d414429f847648a36b319"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/java/com/blindart/assetsalert/MainActivity.java",
+      "bytes": 1051,
+      "sha256": "ba0fa0a3cd25ee1fe6217c94daad7f63e5bac0936b48801a188d60737a6baec2"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/java/com/blindart/assetsalert/SplashActivity.java",
+      "bytes": 1355,
+      "sha256": "d9dba94e5b5d86fc2b3844a66c8df89c6356f327e45e241c55723078ed10c481"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/anim/fade_in.xml",
+      "bytes": 189,
+      "sha256": "d1aef108700ef0f2baeb0af2473b262e687e72a58629d358a813f0e3c0e86dfb"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/anim/fade_out.xml",
+      "bytes": 189,
+      "sha256": "b6af19d6ceaf7bbec988e9656f51ec1fa90b6635ef3613a910aff27ac8669c09"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/drawable/splash.png",
+      "bytes": 586770,
+      "sha256": "a7e06870aeaf9339db4bf3b23aad71f93cfad256d430ea61cc9af0df1245e5c0"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/layout/activity_splash.xml",
+      "bytes": 561,
+      "sha256": "d2447220039a4f7425e34269d2cc957274f7e5f1564e7ac9a7df9736b17999f2"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 6224,
+      "sha256": "02dbad760804fe820bdbab84e87a8fdf6d917cce1a53ce1057a7b8020c89ca9e"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 3447,
+      "sha256": "c9388db8ccb2f306cfaad7540f787194f5450abd7b1cd2e544e960514c7d7295"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 9651,
+      "sha256": "3a41abf548cd40aa582180c18621cf5064909ddc59e53e721dacfd558f634c6b"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 19022,
+      "sha256": "a2971f60d34da0714651fdd2ea48e0a4b0c311842379cf8fccce2c48b82d3bc6"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 31997,
+      "sha256": "b1c416f5b8a9aa2a0bb4d723a50e2c29dac3f9c7977fec1e88075f88dc2c07ef"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/values/strings.xml",
+      "bytes": 75,
+      "sha256": "621b694be13647ee78c5837536c94a0eef7f7c9baae795a2a9ae7f11bafbeea0"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/app/src/main/res/values/styles.xml",
+      "bytes": 564,
+      "sha256": "864698d38c7edd8e550a494190700fd8607524c0888ee8625b4b5eee7c9d0b85"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/build.gradle",
+      "bytes": 357,
+      "sha256": "16336996c348d64741f0706b44da2b542e1ff282e6c4322790be75f473780a44"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/gradle.properties",
+      "bytes": 100,
+      "sha256": "0bb6393706f0e2b7b6f1210a970e7b5d62ba8d72982520680efdb4b8156cf481"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 200,
+      "sha256": "55fbb41e499214b5efbabf03bcdb440d93296665570bf6688f4cd44c320d9e5e"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/gradlew",
+      "bytes": 90,
+      "sha256": "36c211a5fd0182e408029f956209d665ee870863adc049d40292e39e098ce0fb"
+    },
+    {
+      "path": "archives/old_android_splash_app/project/settings.gradle",
+      "bytes": 329,
+      "sha256": "1b21437f1e59564d49b7ab5c854d6fa99138790a484fa202e9a45fc7c9581814"
+    },
+    {
+      "path": "archives/old_scripts/fix_clickable.sh",
+      "bytes": 10002,
+      "sha256": "f4c2d5a75da9eab403a77e891ba4d3ecacd6bb768f27010c51658c7bb90147b9"
+    },
+    {
+      "path": "archives/old_scripts/fix_compose.sh",
+      "bytes": 2778,
+      "sha256": "dc0efb07dcd11c9b6d6bb46f9356373f2c634d93f2f96fe35eaca6b8420f0482"
+    },
+    {
+      "path": "archives/old_scripts/fix_imports.sh",
+      "bytes": 10068,
+      "sha256": "fe6ec8fd980bba54ede6b4b4dddffd365c472542bfac48c514781e9f20c640fb"
+    },
+    {
+      "path": "archives/old_scripts/setup_project.sh",
+      "bytes": 1206206,
+      "sha256": "d35b77e6e8eab46594e771ba318fa461614242594c8ee2adba322f8b311153c2"
+    },
+    {
+      "path": "archives/old_web_app_versions/assets_alert_web_app_v1_no_logo.html",
+      "bytes": 8183,
+      "sha256": "ebc3fd0713c7c3582da749e28ce8cc926e95c9a0f39cb9074999eddb6a713ddb"
+    },
+    {
+      "path": "archives/old_web_app_versions/assets_alert_web_app_v2_with_skins.html",
+      "bytes": 15197,
+      "sha256": "fb1ecb8090fa32d8c486b43d7da935cc47a77bd61436c1857408f35ab5d3e377"
+    },
+    {
+      "path": "archives/old_web_app_versions/github_pages_workflow_main.yml",
+      "bytes": 1047,
+      "sha256": "823f012dd12f4a92c67d1bf251a222907676a47c5025a1f6be6e9695e47a9fdb"
+    },
+    {
+      "path": "archives/saved_web_pages/github_logo_page_saved_2026-01-05.mhtml",
+      "bytes": 3610769,
+      "sha256": "06d4f1521eec8b1c319d6f0b30f7392df48965308f1dbdd915ab2b4f09450242"
+    },
+    {
+      "path": "assets/animations/A1_skater_mouse_emote.gif",
+      "bytes": 168369,
+      "sha256": "bebbd00fb83fe6361b09c66e3dc17fd78913e58fa00050a3f9c973b8c6ab790c"
+    },
+    {
+      "path": "assets/animations/S1_rapper_mouse_emote.gif",
+      "bytes": 110719,
+      "sha256": "814caa747d65fd0ba12a67244f95f226204b0d91df0e64747eec9553d2752f9a"
+    },
+    {
+      "path": "assets/images/branding/assets_alert_logo.png",
+      "bytes": 1998414,
+      "sha256": "a442e71bd98302ead605c6e25296d7e9ab10c2a727a7e1e6141b728127a784ad"
+    },
+    {
+      "path": "assets/images/branding/assets_alert_splash.png",
+      "bytes": 586770,
+      "sha256": "a7e06870aeaf9339db4bf3b23aad71f93cfad256d430ea61cc9af0df1245e5c0"
+    },
+    {
+      "path": "assets/images/branding/blind_art_logo.png",
+      "bytes": 1512655,
+      "sha256": "ffe66477f5133f684e0a788e78a7d91f51c3577b98ebd19d30b93d9962e93533"
+    },
+    {
+      "path": "assets/images/nft/A1_skater_mouse.png",
+      "bytes": 2923725,
+      "sha256": "d20ac60b2b584bd83ce12eb08212e44bec24e295a54873137594490e1150bb62"
+    },
+    {
+      "path": "assets/images/nft/A2_beta_tester_mouse.png",
+      "bytes": 1579269,
+      "sha256": "4c23efe7d4570746830764f93fd7296a9510b1046ce042d2ab2c4902e5822761"
+    },
+    {
+      "path": "assets/images/nft/A3_casual_mouse.png",
+      "bytes": 1949421,
+      "sha256": "8782aae74e3f1d8799b3f1a34dd8247d18b61db7f751844c3ed08bfd05ba6e1f"
+    },
+    {
+      "path": "assets/images/nft/A4_business_mouse.png",
+      "bytes": 3335168,
+      "sha256": "4dc48a3be7c69b28cff82b6bb3f2f4055174068f354a8cd57f72a945517cad22"
+    },
+    {
+      "path": "assets/images/nft/M1_3d_glasses_mouse.png",
+      "bytes": 1895149,
+      "sha256": "1edb9fded6caa16cf57600000d6959af49b6e2a5bb429ee3230550c526dc0c96"
+    },
+    {
+      "path": "assets/images/nft/M2_miner_mouse.png",
+      "bytes": 3065106,
+      "sha256": "e051445bb7732b8853498d9f4424b1dd3aeb04d519e7b4c8a30a1a0c3a53b7f6"
+    },
+    {
+      "path": "assets/images/nft/S1_rapper_mouse.png",
+      "bytes": 3239786,
+      "sha256": "23dfbe86e8887ece04ff513b8fcd05522615dba82436585dcb55578ecbd358ea"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/A1.json",
+      "bytes": 255,
+      "sha256": "83dcffbee4fb952f3329f760bc1234084cfb448a94aff177451ab123ef524165"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/A2.json",
+      "bytes": 205,
+      "sha256": "88f16c44f979d0cb543283c0b24493f3e92c9de1c7e060d043029318d576f635"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/A3.json",
+      "bytes": 200,
+      "sha256": "0ebcf961ea246e56980310d98bee93840d6ecb4aedc0f4fd35342819653a95ac"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/A4.json",
+      "bytes": 202,
+      "sha256": "cae9339fa60d8819f924761133135185a20dca8b724577420e9e46163e70ea84"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/M1.json",
+      "bytes": 184,
+      "sha256": "9295e8281b110ecc512ee3d31f45e1ce2aa54ba2e0611c9a62cec6a1d27157cf"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/M2.json",
+      "bytes": 187,
+      "sha256": "c457dea55b3172f2ce5c9a7e7b1f3980209c547c8d62fc984e5f48a36638808d"
+    },
+    {
+      "path": "assets/nft_metadata/by_code/S1.json",
+      "bytes": 184,
+      "sha256": "ae99fc9f3406562b32b1c4736094595ce5606c06607f41b4ff511fef6df0af11"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000001.json",
+      "bytes": 226,
+      "sha256": "1852e16f481c67a720517c03a4e5cd1bf03f93c4314c7a2d4303f7716cf6ef55"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000002.json",
+      "bytes": 159,
+      "sha256": "838a43ae5ff15b980f2336ae89fe92bd047a7b148a77a9add23a80804e3ee144"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000003.json",
+      "bytes": 159,
+      "sha256": "b76540c5dca506ba0be1d48acd55925aed56213cb701ff6a50a93d235a606615"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000004.json",
+      "bytes": 159,
+      "sha256": "1399d1514a6ee1f0d83eacefa1d9acdcddb11a02fc147faba6eb67443e28cd37"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000005.json",
+      "bytes": 159,
+      "sha256": "de9be8acb15c4adf1c72050f6c66b77a892a02fd7f2216e946550bcbae5627e3"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000006.json",
+      "bytes": 159,
+      "sha256": "2840a33be7cd86073ae914c763784affb870f00a39c364e3987f1e1c62683226"
+    },
+    {
+      "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000007.json",
+      "bytes": 159,
+      "sha256": "260fede14340c43b0665262a030f5e4d748a1debf2e87431493170b11f96a32c"
+    },
+    {
+      "path": "assets/video/A1_skater_mouse.mp4",
+      "bytes": 11232574,
+      "sha256": "6f1d87626ab6126d1dedd84cec5a0f403dd79016e7da15bc9ff521f3643859d5"
+    },
+    {
+      "path": "backups/README.txt",
+      "bytes": 158,
+      "sha256": "d73e2abf842a7d1f02e79721cc43c9ea498e205d56d76837ee31d8f6b07c8a74"
+    },
+    {
+      "path": "builds/apk/README.txt",
+      "bytes": 169,
+      "sha256": "fae8d4b75da6e21fd76cc84873f2f6248164220bffe979049f131b448e17a36c"
+    },
+    {
+      "path": "builds/web_site/README.txt",
+      "bytes": 140,
+      "sha256": "d79fafcbc411c3e8e5eeb323ab256d58e77baee241b62b5724e65c4afed98330"
+    },
+    {
+      "path": "configuration/README.txt",
+      "bytes": 130,
+      "sha256": "56500907839dc2efec91594caf4b60d8e243aaafb4aa457518712ab603bdb0e9"
+    },
+    {
+      "path": "documentation/NFT_collection_guide.md",
+      "bytes": 1314,
+      "sha256": "51bfcc95530e0f3805c40adc7d9429baadc509486d13092b700aa79351a9fc29"
+    },
+    {
+      "path": "documentation/about_this_app.docx",
+      "bytes": 8159,
+      "sha256": "f61d3137ee0f3a8bc9fa25962bdb9d44d1dc412ce864e6fdf7952a6fd086f9e0"
+    },
+    {
+      "path": "documentation/about_this_app.txt",
+      "bytes": 1639,
+      "sha256": "7569789d787c2d34f46c12c9e7b627d36374086e7036cb12eb95a2f15f4425a7"
+    },
+    {
+      "path": "documentation/build_logs/build_error_log_2026-08-20.txt",
+      "bytes": 64272,
+      "sha256": "d5d25bbeaf445871044c5027d75d534d16d57f35712b78fa121d195db76881c3"
+    },
+    {
+      "path": "documentation/privacy_policy.txt",
+      "bytes": 1189,
+      "sha256": "fc1ddcead96fe9e8937703f5c929f87bae8e23f2480496737f9d1c0644b157da"
+    },
+    {
+      "path": "scripts/build_web_site.sh",
+      "bytes": 2198,
+      "sha256": "179d265760ecce7590be3be6abd297f42c6f539549b0b4237c2c159b44729d0b"
+    },
+    {
+      "path": "scripts/get_build_error.sh",
+      "bytes": 3029,
+      "sha256": "7074e08c822f0ca087c0188f88e9652e1ebb07e4b5873445644d716e976d7383"
+    },
+    {
+      "path": "source/android/AssetsAlert/.gitignore",
+      "bytes": 109,
+      "sha256": "953e05d6ae9332078d4473241b9313699bd9b53bdaeb241694f8cca20a82218d"
+    },
+    {
+      "path": "source/android/AssetsAlert/README.md",
+      "bytes": 7585,
+      "sha256": "dba1d0a20c4889b69221d4b8cf594b773c9aa1de1dbf897b09db3bab5676f6f3"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/build.gradle.kts",
+      "bytes": 2081,
+      "sha256": "e8202995c45123ae839320187dca12c3d11d9f8950ef2644cbd49c558bfb2627"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/AndroidManifest.xml",
+      "bytes": 2115,
+      "sha256": "2fd85be7f090c3b3ee3e5cbeca4c7a7dfa9053ca131b7823936060c821784e24"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/AlarmRingActivity.kt",
+      "bytes": 3623,
+      "sha256": "a464aed106ee426eb49793f1a3187fd382184e7c9bb4894e42070c09b50fc0e8"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/AssetsAlertApp.kt",
+      "bytes": 380,
+      "sha256": "cd6249ef431aa389598c0275611fda91d2dce7d30ae385bcda3de1abcadf1d54"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/MainActivity.kt",
+      "bytes": 2625,
+      "sha256": "74d9fdeb318a19b721c1c1c5ae5a4a25688921dd58f4bf44bb53fe3cfb2f8e0b"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/Alert.kt",
+      "bytes": 690,
+      "sha256": "ea4a54ba2d37417df879588e6d9296ee6796b713cd17294d5320ab255c2d02cf"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/AlertDao.kt",
+      "bytes": 836,
+      "sha256": "c92e030c4c4bfe70b306453213a2318401f15411c9278b41ea7b5ba2577c35be"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/AppDatabase.kt",
+      "bytes": 1184,
+      "sha256": "5efa65db0ce433061c3ce6617be03ac39d4c917c3cff806c55055f1a67cf3408"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/PriceApi.kt",
+      "bytes": 1662,
+      "sha256": "74d4f0b6a92571cee7fbd353e8bd6f18377bf15b0e359d6cae164e01fbb00b55"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/PriceRepository.kt",
+      "bytes": 3032,
+      "sha256": "fe1ccb5428988d94929fc82028febb20359da9f023548238abef02724b84a05e"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/data/SettingsStore.kt",
+      "bytes": 2117,
+      "sha256": "de7cae44eed2f35b7d6bb0facdff7e585ffb74730bfba78a1aebda7fb7cd5613"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/notification/Notifications.kt",
+      "bytes": 3227,
+      "sha256": "2a33210f5ff2da508955438a988abb0583a9bfe2840cd8d1138d70819c7978c7"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/AlarmPlayer.kt",
+      "bytes": 2287,
+      "sha256": "2e97cf2d28691311025df0f32284b5e61a42b611efa9994df1c2f0c92612a9fe"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/BootReceiver.kt",
+      "bytes": 991,
+      "sha256": "508fcb9764b7cb62170de97be56552b08b41ff9cbf7915c1a235f5e019397195"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/PriceMonitorService.kt",
+      "bytes": 3986,
+      "sha256": "89a670adf396cffcd560783074470ac2158c2ab522b673b2fa681067a525e4e5"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AddAlertScreen.kt",
+      "bytes": 5637,
+      "sha256": "01b62d90b7d816d789bd49812e4d65a711349bf015168193d78b1b4756d4e7e5"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AlertListScreen.kt",
+      "bytes": 3806,
+      "sha256": "c32ed691cca56398ef0556bae35258eadee61fe07a71f265f1fa23feb5cc884c"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AssetsAlertViewModel.kt",
+      "bytes": 2310,
+      "sha256": "45a38cb81b9c3b6d3aafb678883fd263a38f773596e1352d2cb7b8a2e1dc80fa"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/Navigation.kt",
+      "bytes": 1605,
+      "sha256": "643d84bba1f308edb194234d3888eacdb8e042a38bed31854516ba290d0b67b1"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/OnboardingScreen.kt",
+      "bytes": 4362,
+      "sha256": "fa54f1b9a72ec653d39184d201097f5ad3f3d3be62a8508c6befb39dae0686c0"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/SettingsScreen.kt",
+      "bytes": 3808,
+      "sha256": "c3d7ea3243fd9502e678fc29c56e8b550271733a9b2403733abe5e6af6fb7264"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/theme/Theme.kt",
+      "bytes": 1183,
+      "sha256": "d4b034e650a551f35818c0f77f0d9f3569cf0616a9e25e3d18690833f6870089"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/drawable-xxhdpi/splash_icon.png",
+      "bytes": 541005,
+      "sha256": "91bbfbc95902a5088046923b13f9969a39cc9dc3f0d478b6ec0fedbe56324360"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/drawable/ic_notification.xml",
+      "bytes": 553,
+      "sha256": "6b577bc722d28e268c0511bb0f8cdda1cd3e8332b72436841d75b2726eea8717"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 268,
+      "sha256": "5056b7226b3f58e65a61739e8ab6f5c52099fccee3ae9aad0e8856f31709e3fa"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "bytes": 268,
+      "sha256": "5056b7226b3f58e65a61739e8ab6f5c52099fccee3ae9aad0e8856f31709e3fa"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 6334,
+      "sha256": "5c51d12271352d1022d086718ffcb1ff6535b63f524cca77dde3dc0784326848"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "bytes": 12404,
+      "sha256": "8b30645e86bcb9b973d4841abac96a8629b76d5d45c80694b8f6df64eabc2af5"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "bytes": 6334,
+      "sha256": "5c51d12271352d1022d086718ffcb1ff6535b63f524cca77dde3dc0784326848"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 3366,
+      "sha256": "896e65e81be7a4bc0088a93835c2297474ad5905afd87570beb4546fdb0eea4a"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "bytes": 6539,
+      "sha256": "8f2d56683979da8c613e0a7d8958a5519ea5a627470d67a958de669073fccd15"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "bytes": 3366,
+      "sha256": "896e65e81be7a4bc0088a93835c2297474ad5905afd87570beb4546fdb0eea4a"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 9914,
+      "sha256": "13f02c21733a59bb4b026135eda1d8284331330f77311d2073949f62b3a0e1a3"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "bytes": 20214,
+      "sha256": "9f01eb23b9a0e2accda056b8c2a9535da52f392f687053791fcfabcd7616a9fb"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "bytes": 9914,
+      "sha256": "13f02c21733a59bb4b026135eda1d8284331330f77311d2073949f62b3a0e1a3"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 19546,
+      "sha256": "d371306c4518a2b86a2e88d2e020427773d41c01b8ceeabf1c91e6318d466469"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "bytes": 42105,
+      "sha256": "0dbb8fd55bd68b0f0e844d2c9913a778db479eaa9655dbbd215a927736bc2377"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "bytes": 19546,
+      "sha256": "d371306c4518a2b86a2e88d2e020427773d41c01b8ceeabf1c91e6318d466469"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 32791,
+      "sha256": "13a72502d292ed9852c7bea783cb908d8f05d667e89d2d5274174042c7028ba2"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "bytes": 73837,
+      "sha256": "114462a85618370230906918aabe1d8f5276fe5cb544d79af92313ffa8ed458c"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "bytes": 32791,
+      "sha256": "13a72502d292ed9852c7bea783cb908d8f05d667e89d2d5274174042c7028ba2"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/values/colors.xml",
+      "bytes": 173,
+      "sha256": "e7964b25d66d6f94d84052f9a1f9d5d982669b1364c523d38a655674c479ac5b"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/values/strings.xml",
+      "bytes": 114,
+      "sha256": "a61188c2046479637df0acebfec02dbf04aba2bce854e1d5022915e36a98b629"
+    },
+    {
+      "path": "source/android/AssetsAlert/app/src/main/res/values/themes.xml",
+      "bytes": 693,
+      "sha256": "69f8d4a8d300f66376f78b3dd87c832ca7b378073a2b3b7732ef6e1306c6649b"
+    },
+    {
+      "path": "source/android/AssetsAlert/build.gradle.kts",
+      "bytes": 212,
+      "sha256": "247c8bffc246de155a362b898ab8f3612796644797ead5422dce5a3a41620150"
+    },
+    {
+      "path": "source/android/AssetsAlert/gradle.properties",
+      "bytes": 787,
+      "sha256": "ef8409234e87fe9175adc9759f88fcd32c7dbe4220af637b3cc80f1f50c58ad1"
+    },
+    {
+      "path": "source/android/AssetsAlert/settings.gradle.kts",
+      "bytes": 330,
+      "sha256": "c04cc325a2d5d21ebe5ba428da1730b83cba11195cc5ddf2a502027c6f0aab09"
+    },
+    {
+      "path": "source/blockchain/AssetsAlertNFT_INCOMPLETE.sol",
+      "bytes": 2630,
+      "sha256": "1249785dc353e23ff148c89edfd104c3bafc3ce77fee3505e498360e211d2176"
+    },
+    {
+      "path": "source/web/admin.html",
+      "bytes": 14733,
+      "sha256": "6c75d8fabc27b009984b4d778f253b0ee229515bad9138e5c0f2a9ceb4590a9d"
+    },
+    {
+      "path": "source/web/assets_alert_web_app.html",
+      "bytes": 8860,
+      "sha256": "9161f4d98f5367c24628fd6ef2fc4d65603bd1138b392b47376a4949598e9640"
+    },
+    {
+      "path": "source/web/index.html",
+      "bytes": 3345,
+      "sha256": "38bccf0152cefcb5004be9cba77136ae85bc6e4abc98d2fdd0259459c7eddad7"
+    },
+    {
+      "path": "source/web/nft_showcase.html",
+      "bytes": 5383,
+      "sha256": "020185f707ae72cfd144517051ca5dfd8ad8535a981651e0c8643905b1a207b6"
+    }
+  ],
+  "repository": "github.com/blin-arttina/Assets",
+  "updated": "2026-12-14T09:40:00-06:00"
+}

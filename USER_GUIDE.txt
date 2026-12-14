@@ -1,0 +1,43 @@
+ASSETS ALERT - USER GUIDE
+Owner:   Blind Art
+Created: 2026-12-14 09:20:00 CST (America/Chicago)
+
+------------------------------------------------------------
+1. USING THE APP
+------------------------------------------------------------
+- Open Assets Alert. The first time, a short 3-page intro appears.
+  You can skip it.
+- Tap Add Alert. Pick a crypto coin, or type a stock symbol
+  (like AAPL). Enter your target price and choose "above" or "below".
+- When the price hits your target, a loud alarm plays and a
+  full-screen "Target hit!" page appears. Tap the big Stop button.
+- Settings: pick your own alert sound. For stock prices, paste in
+  your Twelve Data key here. Crypto prices need no key.
+
+------------------------------------------------------------
+2. BUILDING THE APP (APK)
+------------------------------------------------------------
+The app builds on GitHub, not on the tablet.
+- Everything lives in ONE repository: blin-arttina/Assets
+- When app code in  source/android/AssetsAlert  changes and is
+  pushed, GitHub builds the APK by itself ("Build Android APK").
+- The APK appears on GitHub under the Actions tab, in the newest
+  "Build Android APK" run, as "AssetsAlert-debug-APK".
+- Save the finished APK in  builds/apk.
+
+------------------------------------------------------------
+3. THE WEBSITE
+------------------------------------------------------------
+- The website is blin-arttina.github.io/Assets
+- It updates BY ITSELF: when web pages, pictures or NFT files change
+  and are pushed, GitHub rebuilds it ("Publish website") onto the
+  gh-pages branch. Do not edit the gh-pages branch by hand.
+- To preview on the tablet, run:  bash scripts/build_web_site.sh
+  and look in  builds/web_site
+
+------------------------------------------------------------
+4. BACKUPS
+------------------------------------------------------------
+- Save a ZIP of this whole Assets_Alert folder in  backups,
+  with the date in the name, for example:
+  Assets_Alert_backup_2026-12-14.zip
