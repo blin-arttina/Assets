@@ -105,10 +105,12 @@ LIVE NFT CONTRACT (checked on Polygon 2026-12-14)
 - It has mint(to, id, amount, data) and setURI(id, link). It does NOT have
   mintBatch. It is a different version from both .sol files in this folder.
 - No NFT has a data link set yet, so wallets show no picture or name.
-- OPEN QUESTION: which number is which NFT? admin.html uses
-  1=A1, 2=S1, 3=S1 emote, 4=A2, 5=A3, 6=A4, 7=M1, 8=M2, but the
-  assets/nft_metadata/by_token_id files use 1=A1, 2=A2 ... 7=S1.
-  Decide before setting data links.
+- NUMBERING CONFIRMED by Blind Art 2026-12-14:
+  1=A1 Skater, 2=A2 Beta Tester, 3=A3 Casual, 4=A4 Business,
+  5=M1 3D Glasses, 6=M2 Miner, 7=S1 Rapper. admin.html and all NFT data
+  files now use this. NFT data links are 1.json to 7.json on the website.
+- To show pictures in wallets: admin.html > Link NFT Pictures >
+  Link All 7 NFTs (owner wallet, one approval per NFT). Dry run passed.
 
 ============================================================
 LEFT OUT ON PURPOSE

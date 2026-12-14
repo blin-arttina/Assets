@@ -1,6 +1,28 @@
 {
-  "name": "Assets Alert NFT #6",
-  "description": "Assets Alert collection.",
+  "name": "Miner Mouse",
+  "description": "An exclusive mystery NFT featuring the Miner Mouse.",
   "image": "https://blin-arttina.github.io/Assets/M2.png",
-  "attributes": []
+  "external_url": "https://blin-arttina.github.io/Assets/nft_showcase.html",
+  "attributes": [
+    {
+      "trait_type": "Code",
+      "value": "M2"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": 6
+    },
+    {
+      "trait_type": "How to get",
+      "value": "Invite 5 friends"
+    },
+    {
+      "trait_type": "Limit",
+      "value": "100,000"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blind Art"
+    }
+  ]
 }

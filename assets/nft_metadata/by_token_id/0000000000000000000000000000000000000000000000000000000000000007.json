@@ -1,6 +1,29 @@
 {
-  "name": "Assets Alert NFT #7",
-  "description": "Assets Alert collection.",
+  "name": "Rapper Mouse",
+  "description": "A musical NFT featuring the iconic Rapper Mouse, with emote.",
   "image": "https://blin-arttina.github.io/Assets/S1.png",
-  "attributes": []
+  "animation_url": "https://blin-arttina.github.io/Assets/S1.gif",
+  "external_url": "https://blin-arttina.github.io/Assets/nft_showcase.html",
+  "attributes": [
+    {
+      "trait_type": "Code",
+      "value": "S1"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": 7
+    },
+    {
+      "trait_type": "How to get",
+      "value": "Invite 10 friends"
+    },
+    {
+      "trait_type": "Limit",
+      "value": "100"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blind Art"
+    }
+  ]
 }

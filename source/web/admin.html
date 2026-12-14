@@ -99,6 +99,19 @@
     </div>
   </div>
 
+  <!-- Link NFT pictures (added 2026-12-14) -->
+  <div class="panel">
+    <h2>Link NFT Pictures</h2>
+    <p class="muted">Wallets show an NFT's picture and name only after it is linked to its data file.
+      This links all 7 NFTs to <code>https://blin-arttina.github.io/Assets/1.json</code> to <code>7.json</code>.
+      Your wallet will ask you to approve one transaction for each NFT that is not linked yet.</p>
+    <div class="inline">
+      <button id="btnCheckLinks" class="secondary">Check Links</button>
+      <button id="btnLinkAll">Link All 7 NFTs</button>
+    </div>
+    <div id="linkStatus" class="muted" style="margin-top:8px;white-space:pre-line">—</div>
+  </div>
+
   <!-- Polygonscan Preview -->
   <div class="panel">
     <h2>Polygonscan Preview</h2>
@@ -121,7 +134,7 @@
 <script>
 /* ---------- Logging & helpers ---------- */
 let logBuf="";
-function log(...m){ const t=new Date().toLocaleTimeString(); logBuf+="["+t+"] "+m.join(" ")+"\\n";
+function log(...m){ const t=new Date().toLocaleTimeString(); logBuf+="["+t+"] "+m.join(" ")+"\n";
   const el=document.getElementById('log'); el.textContent=logBuf; el.scrollTop=el.scrollHeight; }
 function showEthersHelp(){ document.getElementById('ethersHelp').style.display='block'; }
 
@@ -148,6 +161,8 @@ const CONTRACT = document.getElementById('contractAddr').textContent.trim();
 const ABI = [
   "function mint(address to,uint256 id,uint256 amount,bytes data) public",
   "function uri(uint256) view returns (string)",
+  "function setURI(uint256 id,string newuri)",
+  "function owner() view returns (address)",
   "event TransferSingle(address indexed operator,address indexed from,address indexed to,uint256 id,uint256 value)",
   "event TransferBatch(address indexed operator,address indexed from,address indexed to,uint256[] ids,uint256[] values)"
 ];
@@ -155,14 +170,14 @@ const SCAN_BASE = "https://polygonscan.com/tx/";
 
 /* ---------- NFT Catalog (edit this list if you ever need to change IDs) ---------- */
 const NFT_CATALOG = [
-  { id:1, code:"A1",  label:"A1 — Feature Video" },
-  { id:2, code:"S1",  label:"S1 — Rapper Mouse (PNG)" },
-  { id:3, code:"S1E", label:"S1 — Emote (GIF)" },
-  { id:4, code:"A2",  label:"A2 — Beta Tester" },
-  { id:5, code:"A3",  label:"A3 — Paid NFT" },
-  { id:6, code:"A4",  label:"A4 — Premium NFT" },
-  { id:7, code:"M1",  label:"M1 — Mystery (3D Glasses)" },
-  { id:8, code:"M2",  label:"M2 — Miner Mouse" }
+  /* Confirmed by Blind Art 2026-12-14: these are the real token numbers. */
+  { id:1, code:"A1", label:"A1 — Skater Mouse" },
+  { id:2, code:"A2", label:"A2 — Beta Tester Mouse" },
+  { id:3, code:"A3", label:"A3 — Casual Mouse" },
+  { id:4, code:"A4", label:"A4 — Business Mouse" },
+  { id:5, code:"M1", label:"M1 — 3D Glasses Mouse" },
+  { id:6, code:"M2", label:"M2 — Miner Mouse" },
+  { id:7, code:"S1", label:"S1 — Rapper Mouse" }
 ];
 
 /* Populate dropdown + presets */
@@ -277,6 +292,51 @@ async function doAirdrop(){
   }catch(e){ log("Airdrop error:", e.data?.message||e.message||e); }
 }
 
+/* ---------- Link NFT pictures (setURI) ---------- */
+const META_BASE = "https://blin-arttina.github.io/Assets/";
+const READ_RPC = "https://polygon-bor-rpc.publicnode.com";
+const linkStatus = document.getElementById('linkStatus');
+function readContract(){
+  return new ethers.Contract(CONTRACT, ABI, new ethers.providers.JsonRpcProvider(READ_RPC, 137));
+}
+async function checkLinks(){
+  if(!await ensureEthers()) return {};
+  const c = readContract(); const out = {}; const lines = [];
+  for(const n of NFT_CATALOG){
+    try{ out[n.id] = await c.uri(n.id); }catch(e){ out[n.id] = null; }
+    const want = `${META_BASE}${n.id}.json`;
+    lines.push(`${n.id} ${n.code}: ` + (out[n.id] === want ? "linked ✓" : (out[n.id] ? "linked to another address" : "not linked yet")));
+  }
+  linkStatus.textContent = lines.join("\n");
+  log("Checked links");
+  return out;
+}
+async function linkAll(){
+  if(!await ensureEthers()) return;
+  if(!signer) return alert("Connect wallet first.");
+  try{
+    const net = await signer.provider.getNetwork();
+    if(net.chainId !== 137) return alert("Switch to Polygon (137) first.");
+    const c = new ethers.Contract(CONTRACT, ABI, signer);
+    const owner = await readContract().owner();
+    if(owner.toLowerCase() !== myAddr.toLowerCase())
+      return alert("Only the contract owner can link pictures. Connect the owner wallet " + owner);
+    const current = await checkLinks();
+    for(const n of NFT_CATALOG){
+      const want = `${META_BASE}${n.id}.json`;
+      if(current[n.id] === want){ log(`${n.code} already linked`); continue; }
+      log(`Linking ${n.code} (id ${n.id}) → ${want}`);
+      const tx = await c.setURI(n.id, want);
+      log(`Tx: ${tx.hash}  (open: ${polyscanTx(tx.hash)})`);
+      scanPreview.innerHTML = `<a target="_blank" href="${polyscanTx(tx.hash)}">${tx.hash.slice(0,10)}…</a>`;
+      await tx.wait();
+      log(`${n.code} linked`);
+    }
+    await checkLinks();
+    log("All done. Wallets and marketplaces may take a while to refresh pictures.");
+  }catch(e){ log("Link error:", e.data?.message||e.message||e); }
+}
+
 /* ---------- Diagnostics & utilities ---------- */
 async function testRpc(){
   try{
@@ -301,6 +361,8 @@ document.getElementById('btnMint').onclick = doMint;
 document.getElementById('btnAirdrop').onclick = doAirdrop;
 document.getElementById('btnClearList').onclick = ()=>{ document.getElementById('airdropList').value=""; };
 
+document.getElementById('btnCheckLinks').onclick = checkLinks;
+document.getElementById('btnLinkAll').onclick = linkAll;
 document.getElementById('btnCopy').onclick = copyLog;
 document.getElementById('btnDownload').onclick = downloadLog;
 

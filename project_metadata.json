@@ -32,8 +32,8 @@
     },
     {
       "path": "PROJECT_NOTES.txt",
-      "bytes": 6353,
-      "sha256": "aa1c54ded4114f68b2bc484af3bad3d8d1f1dbdadb2c8653f9753716ce84242c"
+      "bytes": 6518,
+      "sha256": "c68fe2128495c4ea7866f80d4134157a7c5739b8c5ebdb230317f368bf00620d"
     },
     {
       "path": "README.md",
@@ -262,73 +262,73 @@
     },
     {
       "path": "assets/nft_metadata/by_code/A1.json",
-      "bytes": 255,
-      "sha256": "83dcffbee4fb952f3329f760bc1234084cfb448a94aff177451ab123ef524165"
+      "bytes": 669,
+      "sha256": "f4db45ce242659b4fa5b57e0eba543810b958f00147cb20a6961592e76413ad7"
     },
     {
       "path": "assets/nft_metadata/by_code/A2.json",
-      "bytes": 205,
-      "sha256": "88f16c44f979d0cb543283c0b24493f3e92c9de1c7e060d043029318d576f635"
+      "bytes": 618,
+      "sha256": "70b1e8e0539359c199acfb810c9df8f3fc4b40f19efa5aeee746d4201e62e82b"
     },
     {
       "path": "assets/nft_metadata/by_code/A3.json",
-      "bytes": 200,
-      "sha256": "0ebcf961ea246e56980310d98bee93840d6ecb4aedc0f4fd35342819653a95ac"
+      "bytes": 608,
+      "sha256": "1fcf6b08fd6d6b764bda8dd7d8f7cd690e885f3a8b91dcfa8f90f647647d0728"
     },
     {
       "path": "assets/nft_metadata/by_code/A4.json",
-      "bytes": 202,
-      "sha256": "cae9339fa60d8819f924761133135185a20dca8b724577420e9e46163e70ea84"
+      "bytes": 620,
+      "sha256": "7ea9c8b81afd1f13d628c5d8fbb5d8444d8e6ac81d403052e0950cdc242965ab"
     },
     {
       "path": "assets/nft_metadata/by_code/M1.json",
-      "bytes": 184,
-      "sha256": "9295e8281b110ecc512ee3d31f45e1ce2aa54ba2e0611c9a62cec6a1d27157cf"
+      "bytes": 606,
+      "sha256": "85bfb20c74dcfce042a92d9edeb3e85a97c53a7ea740554367b66370f9314ad9"
     },
     {
       "path": "assets/nft_metadata/by_code/M2.json",
-      "bytes": 187,
-      "sha256": "c457dea55b3172f2ce5c9a7e7b1f3980209c547c8d62fc984e5f48a36638808d"
+      "bytes": 599,
+      "sha256": "67bfcc59ced4b3585b08c5d72a568242c9f21c82c1e1708706955f2a83bfb6a4"
     },
     {
       "path": "assets/nft_metadata/by_code/S1.json",
-      "bytes": 184,
-      "sha256": "ae99fc9f3406562b32b1c4736094595ce5606c06607f41b4ff511fef6df0af11"
+      "bytes": 673,
+      "sha256": "6ebff133508153c68ef796ac58420fe94aff3c46ef948bb5d3fdfb2ac57ae2ef"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000001.json",
-      "bytes": 226,
-      "sha256": "1852e16f481c67a720517c03a4e5cd1bf03f93c4314c7a2d4303f7716cf6ef55"
+      "bytes": 669,
+      "sha256": "f4db45ce242659b4fa5b57e0eba543810b958f00147cb20a6961592e76413ad7"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000002.json",
-      "bytes": 159,
-      "sha256": "838a43ae5ff15b980f2336ae89fe92bd047a7b148a77a9add23a80804e3ee144"
+      "bytes": 618,
+      "sha256": "70b1e8e0539359c199acfb810c9df8f3fc4b40f19efa5aeee746d4201e62e82b"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000003.json",
-      "bytes": 159,
-      "sha256": "b76540c5dca506ba0be1d48acd55925aed56213cb701ff6a50a93d235a606615"
+      "bytes": 608,
+      "sha256": "1fcf6b08fd6d6b764bda8dd7d8f7cd690e885f3a8b91dcfa8f90f647647d0728"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000004.json",
-      "bytes": 159,
-      "sha256": "1399d1514a6ee1f0d83eacefa1d9acdcddb11a02fc147faba6eb67443e28cd37"
+      "bytes": 620,
+      "sha256": "7ea9c8b81afd1f13d628c5d8fbb5d8444d8e6ac81d403052e0950cdc242965ab"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000005.json",
-      "bytes": 159,
-      "sha256": "de9be8acb15c4adf1c72050f6c66b77a892a02fd7f2216e946550bcbae5627e3"
+      "bytes": 606,
+      "sha256": "85bfb20c74dcfce042a92d9edeb3e85a97c53a7ea740554367b66370f9314ad9"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000006.json",
-      "bytes": 159,
-      "sha256": "2840a33be7cd86073ae914c763784affb870f00a39c364e3987f1e1c62683226"
+      "bytes": 599,
+      "sha256": "67bfcc59ced4b3585b08c5d72a568242c9f21c82c1e1708706955f2a83bfb6a4"
     },
     {
       "path": "assets/nft_metadata/by_token_id/0000000000000000000000000000000000000000000000000000000000000007.json",
-      "bytes": 159,
-      "sha256": "260fede14340c43b0665262a030f5e4d748a1debf2e87431493170b11f96a32c"
+      "bytes": 673,
+      "sha256": "6ebff133508153c68ef796ac58420fe94aff3c46ef948bb5d3fdfb2ac57ae2ef"
     },
     {
       "path": "assets/video/A1_skater_mouse.mp4",
@@ -657,8 +657,8 @@
     },
     {
       "path": "source/web/admin.html",
-      "bytes": 13623,
-      "sha256": "4631a4f00dbe5f49143bc213fe72e0d4cc0b95efe88728d2da208210a0d640f0"
+      "bytes": 16619,
+      "sha256": "cfdefae83dc9aac6786d3e90656125286e4d51baa8e0ff3116b284a0e567f56e"
     },
     {
       "path": "source/web/assets_alert_web_app.html",
@@ -682,5 +682,5 @@
     }
   ],
   "repository": "github.com/blin-arttina/Assets",
-  "updated": "2026-12-14T15:00:00-06:00"
+  "updated": "2026-12-14T14:30:00-06:00"
 }

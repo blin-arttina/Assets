@@ -1,6 +1,28 @@
 {
-  "name": "Assets Alert NFT #3",
-  "description": "Assets Alert collection.",
+  "name": "Casual Mouse",
+  "description": "An exclusive NFT available to users of the Assets Alert app.",
   "image": "https://blin-arttina.github.io/Assets/A3.png",
-  "attributes": []
+  "external_url": "https://blin-arttina.github.io/Assets/nft_showcase.html",
+  "attributes": [
+    {
+      "trait_type": "Code",
+      "value": "A3"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": 3
+    },
+    {
+      "trait_type": "How to get",
+      "value": "Paid (15 MATIC)"
+    },
+    {
+      "trait_type": "Limit",
+      "value": "100,000"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blind Art"
+    }
+  ]
 }

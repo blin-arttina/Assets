@@ -1,7 +1,29 @@
 {
-  "name": "Assets Alert NFT #1",
-  "description": "Animated NFT with sound.",
+  "name": "Skater Mouse",
+  "description": "An exclusive animated NFT of Skater Mouse performing tricks.",
   "image": "https://blin-arttina.github.io/Assets/A1.png",
   "animation_url": "https://blin-arttina.github.io/Assets/A1.mp4",
-  "attributes": []
+  "external_url": "https://blin-arttina.github.io/Assets/nft_showcase.html",
+  "attributes": [
+    {
+      "trait_type": "Code",
+      "value": "A1"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": 1
+    },
+    {
+      "trait_type": "How to get",
+      "value": "Referral reward"
+    },
+    {
+      "trait_type": "Limit",
+      "value": "6"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blind Art"
+    }
+  ]
 }
