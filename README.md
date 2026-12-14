@@ -18,7 +18,7 @@ Assets Alert keeps track of Bitcoin, crypto and stock prices and sounds a loud a
 - An escalating alarm that is hard to sleep through, with a full-screen Stop button
 - Custom alert sounds
 - A dark look with a mouse mascot splash screen
-- A website with a home page, a web version of the app, an NFT showcase and an admin page for minting NFTs
+- A website with a home page, a working web version of the app, an NFT showcase, a "Get Your NFT" page and an admin page for minting NFTs
 - Seven mouse NFTs: A1 Skater, A2 Beta Tester, A3 Casual, A4 Business, M1 3D Glasses, M2 Miner, S1 Rapper
 
 ## Folder map

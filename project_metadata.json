@@ -18,12 +18,12 @@
     {
       "path": ".github/workflows/build-android-apk.yml",
       "bytes": 1224,
-      "sha256": "96b2fe9726815afca885c32f67b440b89af05366a2c6d22d671d75a65b5db203"
+      "sha256": "57246686990cda188cf803ceebd70e7abfd890c9ee6e2bf9200d0017def48196"
     },
     {
       "path": ".github/workflows/publish-website.yml",
       "bytes": 1256,
-      "sha256": "a18f6a19d4d11e84dd2d01828031bfe75b2789cfb50f9ca75defd786e928cc20"
+      "sha256": "1c9c82402387a40e447f65f0b99591f603cc24b11c34dd981beecc128cdd7d3d"
     },
     {
       "path": ".gitignore",
@@ -32,18 +32,18 @@
     },
     {
       "path": "PROJECT_NOTES.txt",
-      "bytes": 4422,
-      "sha256": "a17c0bc7f1a5ef7621a2dddef80383901f917fadbc9372bd5b559d0fcce649c3"
+      "bytes": 6353,
+      "sha256": "aa1c54ded4114f68b2bc484af3bad3d8d1f1dbdadb2c8653f9753716ce84242c"
     },
     {
       "path": "README.md",
-      "bytes": 3372,
-      "sha256": "6ace1ebe1eb6bc30ff9137d979134f261240810328a3b8db6d408b37ac772744"
+      "bytes": 3403,
+      "sha256": "d888997d9a9000652837f72a1574c24e059ebab64e0d7a42056a91676cf62df8"
     },
     {
       "path": "USER_GUIDE.txt",
-      "bytes": 1990,
-      "sha256": "9df2b994c05cf0d2e9e680d2a38a73df93cbc702abe86d122583824731058147"
+      "bytes": 2051,
+      "sha256": "0044924a1f05456d803447a04c3eddb6766408f09b375bc46c79970bac431c20"
     },
     {
       "path": "archives/README.txt",
@@ -346,11 +346,6 @@
       "sha256": "fae8d4b75da6e21fd76cc84873f2f6248164220bffe979049f131b448e17a36c"
     },
     {
-      "path": "builds/web_site/README.txt",
-      "bytes": 140,
-      "sha256": "d79fafcbc411c3e8e5eeb323ab256d58e77baee241b62b5724e65c4afed98330"
-    },
-    {
       "path": "configuration/README.txt",
       "bytes": 130,
       "sha256": "56500907839dc2efec91594caf4b60d8e243aaafb4aa457518712ab603bdb0e9"
@@ -403,12 +398,12 @@
     {
       "path": "source/android/AssetsAlert/app/build.gradle.kts",
       "bytes": 2081,
-      "sha256": "e8202995c45123ae839320187dca12c3d11d9f8950ef2644cbd49c558bfb2627"
+      "sha256": "782c1098c5a62c605bfc7e27e88492e9896ee3cd214048db00d7ac36ccb462eb"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/AndroidManifest.xml",
-      "bytes": 2115,
-      "sha256": "2fd85be7f090c3b3ee3e5cbeca4c7a7dfa9053ca131b7823936060c821784e24"
+      "bytes": 2567,
+      "sha256": "74d93f4b69359a3da11ae70d441585c883422971abcb12e0abb8328be7031a1d"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/AlarmRingActivity.kt",
@@ -462,8 +457,8 @@
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/AlarmPlayer.kt",
-      "bytes": 2287,
-      "sha256": "2e97cf2d28691311025df0f32284b5e61a42b611efa9994df1c2f0c92612a9fe"
+      "bytes": 2947,
+      "sha256": "121bf2e2eed0c801d6091ddd8e6d7f8369cea4e81727c1cf5cdccee55c0e5eb9"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/BootReceiver.kt",
@@ -472,8 +467,8 @@
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/service/PriceMonitorService.kt",
-      "bytes": 3986,
-      "sha256": "89a670adf396cffcd560783074470ac2158c2ab522b673b2fa681067a525e4e5"
+      "bytes": 5094,
+      "sha256": "14b073fcd8b503cdf2a707e7af306a24705202b13dfffb1267db065faff7b51c"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AddAlertScreen.kt",
@@ -482,8 +477,8 @@
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AlertListScreen.kt",
-      "bytes": 3806,
-      "sha256": "c32ed691cca56398ef0556bae35258eadee61fe07a71f265f1fa23feb5cc884c"
+      "bytes": 3802,
+      "sha256": "247031e4198c7135b27c47c4e9325e5412ea33d786dd97d72e5e18ea3b1aa542"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/AssetsAlertViewModel.kt",
@@ -497,18 +492,18 @@
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/OnboardingScreen.kt",
-      "bytes": 4362,
-      "sha256": "fa54f1b9a72ec653d39184d201097f5ad3f3d3be62a8508c6befb39dae0686c0"
+      "bytes": 4363,
+      "sha256": "fac0135ac3a3a183d60c797ff9dad6dfb83af32690d1bd73d061dfa815eba23f"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/SettingsScreen.kt",
-      "bytes": 3808,
-      "sha256": "c3d7ea3243fd9502e678fc29c56e8b550271733a9b2403733abe5e6af6fb7264"
+      "bytes": 5355,
+      "sha256": "b29ddc1113d10c7b7a936f0a126c5584c6891ca90c3f136b6a8f3afdd71043d9"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/java/com/assetsalert/app/ui/theme/Theme.kt",
-      "bytes": 1183,
-      "sha256": "d4b034e650a551f35818c0f77f0d9f3569cf0616a9e25e3d18690833f6870089"
+      "bytes": 1564,
+      "sha256": "e7ed0e6e0676909645e8336192e77d8d9da8e22e6c64138bff1bf8f70742e269"
     },
     {
       "path": "source/android/AssetsAlert/app/src/main/res/drawable-xxhdpi/splash_icon.png",
@@ -618,7 +613,7 @@
     {
       "path": "source/android/AssetsAlert/app/src/main/res/values/themes.xml",
       "bytes": 693,
-      "sha256": "69f8d4a8d300f66376f78b3dd87c832ca7b378073a2b3b7732ef6e1306c6649b"
+      "sha256": "6049d1fd281c8216cbd6a3589a7ff9fcca673c0ad9b6dcbb59645d259445560d"
     },
     {
       "path": "source/android/AssetsAlert/build.gradle.kts",
@@ -657,25 +652,30 @@
     },
     {
       "path": "source/web/admin.html",
-      "bytes": 14733,
-      "sha256": "6c75d8fabc27b009984b4d778f253b0ee229515bad9138e5c0f2a9ceb4590a9d"
+      "bytes": 13623,
+      "sha256": "4631a4f00dbe5f49143bc213fe72e0d4cc0b95efe88728d2da208210a0d640f0"
     },
     {
       "path": "source/web/assets_alert_web_app.html",
-      "bytes": 8860,
-      "sha256": "9161f4d98f5367c24628fd6ef2fc4d65603bd1138b392b47376a4949598e9640"
+      "bytes": 17447,
+      "sha256": "ea861d745f4c3294e66b3288f3294cfeaba5c6bab32a74c2c28a9c137656b52d"
     },
     {
       "path": "source/web/index.html",
-      "bytes": 3345,
-      "sha256": "38bccf0152cefcb5004be9cba77136ae85bc6e4abc98d2fdd0259459c7eddad7"
+      "bytes": 3514,
+      "sha256": "9a27c0616c648fcb1c123635853886ae7f61cd99466ca459d6e32aa47687af6f"
+    },
+    {
+      "path": "source/web/mint.html",
+      "bytes": 3484,
+      "sha256": "da5bb488d5f07b3954e7248cacbed5d0333dc2011fef37befa0eb30cbe6b41df"
     },
     {
       "path": "source/web/nft_showcase.html",
-      "bytes": 5383,
-      "sha256": "020185f707ae72cfd144517051ca5dfd8ad8535a981651e0c8643905b1a207b6"
+      "bytes": 5380,
+      "sha256": "5f56c1542a18a134ffa4fbac70a2e7150c630d74af11cd0738e1774f312c7b4e"
     }
   ],
   "repository": "github.com/blin-arttina/Assets",
-  "updated": "2026-12-14T13:55:00-06:00"
+  "updated": "2026-12-14T15:00:00-06:00"
 }

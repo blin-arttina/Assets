@@ -66,13 +66,49 @@ PROBLEMS STILL OPEN (to-do):
    (to, id, amount), but admin.html sends 4 (to, id, amount, data).
    The admin page will not mint with this contract until one of them
    is changed. Check which contract is really deployed first.
-2. mint.html does not exist, but the home page and NFT showcase link to it.
+2. (Fixed 2026-12-14) mint.html now exists.
 3. AssetsAlert-android-project (Dec 4) is the OLD version without the
    build fixes and is missing some icons. Don't build from it.
 4. archives/old_scripts/setup_project.sh rebuilds the OLD version. Running
    it would bring the build errors back. Don't run it.
 5. The admin page needs your NFT contract address on Polygon to mint.
    See item 1 about the mint mismatch.
+
+============================================================
+CHECK AND FIXES - 2026-12-14 (afternoon)
+============================================================
+WEBSITE
+- admin.html had a code error that stopped the whole page. Fixed.
+- admin.html "Mint Batch" removed: the live contract has no batch mint.
+  Use Quantity on the normal Mint button instead.
+- Web app alerts now really work: real prices (CoinGecko for crypto,
+  Twelve Data for stocks), saved per account, check every minute while
+  the page is open, alarm sound until Dismiss.
+- mint.html created: "Get Your NFT" page (how to earn each NFT).
+  The contract only lets the owner mint, so there is no public mint button.
+- Home page: sized for phones, stray letter removed.
+- All pages: black background, white text, gray buttons.
+
+ANDROID APP (version 1.1)
+- Background watching switched to a type Android 15/16 allows all day and
+  after a reboot (the old type stopped after 6 hours and could crash at boot).
+- Alarm falls back to the normal alarm sound if the custom sound is missing.
+- One notification per alert that hits; the "watching N assets" count is real.
+- Always dark, gray buttons. Dark mode switch removed (no white screens).
+- Settings has "Turn on full-screen alarm" for Android 14+.
+
+LIVE NFT CONTRACT (checked on Polygon 2026-12-14)
+- Address 0xCdb25eb86266cAA0C175144eF4FB241A2F79390E
+- Name "Assets Alert NFT Collection", symbol ALERTNFT
+- Owner wallet 0xb7acf7f61e360bab855a86742be5273bab69b153 holds copies of
+  NFTs #1 to #6.
+- It has mint(to, id, amount, data) and setURI(id, link). It does NOT have
+  mintBatch. It is a different version from both .sol files in this folder.
+- No NFT has a data link set yet, so wallets show no picture or name.
+- OPEN QUESTION: which number is which NFT? admin.html uses
+  1=A1, 2=S1, 3=S1 emote, 4=A2, 5=A3, 6=A4, 7=M1, 8=M2, but the
+  assets/nft_metadata/by_token_id files use 1=A1, 2=A2 ... 7=S1.
+  Decide before setting data links.
 
 ============================================================
 LEFT OUT ON PURPOSE

@@ -89,7 +89,7 @@ private fun AlertRow(alert: Alert, onToggle: () -> Unit, onDelete: () -> Unit, o
             }
         }
         Switch(checked = alert.isActive, onCheckedChange = { onToggle() })
-        TextButton(onClick = onDelete) { Text("Remove") }
+        Button(onClick = onDelete) { Text("Remove") }
     }
 }
 

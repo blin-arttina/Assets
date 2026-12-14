@@ -11,6 +11,7 @@ Created: 2026-12-14 09:20:00 CST (America/Chicago)
   (like AAPL). Enter your target price and choose "above" or "below".
 - When the price hits your target, a loud alarm plays and a
   full-screen "Target hit!" page appears. Tap the big Stop button.
+- Settings: turn on "Full-screen alarm" if the button shows.
 - Settings: pick your own alert sound. For stock prices, paste in
   your Twelve Data key here. Crypto prices need no key.
 

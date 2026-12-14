@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <style>
     :root {
-      --bg:#111;--panel:#1b1b1b;--text:#fff;--muted:#b3b3b3;
-      --border:#444;--accent:#b00020;--input:#2a2a2a;--radius:14px;
+      --bg:#000;--panel:#1b1b1b;--text:#fff;--muted:#b3b3b3;
+      --border:#444;--accent:#5a5a5a;--input:#2a2a2a;--radius:14px;
     }
     *{box-sizing:border-box}
     body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
@@ -17,7 +17,8 @@
       font-size:1rem;padding:12px;border-radius:10px;border:1px solid var(--border);
       background:var(--input);color:var(--text);width:100%;margin:8px 0;
     }
-    button,select{background:var(--accent);cursor:pointer;border:1px solid #7c0b1a}
+    button{background:var(--accent);cursor:pointer;border:1px solid #888}
+    select{background:var(--input);cursor:pointer}
     label{display:block;margin:10px 0 6px}
     .panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
       padding:18px;margin-bottom:18px;box-shadow:0 6px 20px rgba(0,0,0,.25);}
@@ -26,7 +27,7 @@
     .auth-header{text-align:center;margin-bottom:14px}
     .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
     .tab-btn{background:#2a2a2a;border:1px solid var(--border)}
-    .tab-btn.active{background:var(--accent);border-color:#7c0b1a}
+    .tab-btn.active{background:var(--accent);border-color:#888}
     .row{display:grid;gap:12px}
     .muted{color:var(--muted);font-size:.9rem}
     .topbar{position:sticky;top:0;background:linear-gradient(180deg,rgba(17,17,17,.95),rgba(17,17,17,.6));
@@ -91,16 +92,32 @@
     <div class="container">
       <h1>Assets Alert - Add New Asset</h1>
       <div class="panel">
-        <label for="assetInput">Enter Asset (Crypto Address or Stock Symbol):</label>
-        <input id="assetInput" type="text"/>
+        <label for="assetType">Type:</label>
+        <select id="assetType">
+          <option value="crypto">Crypto (for example: bitcoin, ethereum)</option>
+          <option value="stock">Stock (for example: AAPL, TSLA)</option>
+        </select>
+        <label for="assetInput">Name or symbol:</label>
+        <input id="assetInput" type="text" autocomplete="off"/>
+        <div id="stockKeyBox" style="display:none">
+          <label for="tdKey">Twelve Data key (needed for stocks only):</label>
+          <input id="tdKey" type="password" autocomplete="off"/>
+          <p class="muted">Get a key at twelvedata.com. It is saved on this device only.</p>
+        </div>
       </div>
       <div class="panel">
-        <label for="targetPrice">Enter Target Price:</label>
-        <input id="targetPrice" type="number" step="0.01"/>
+        <label for="direction">Alert me when the price goes:</label>
+        <select id="direction">
+          <option value="above">Above the target</option>
+          <option value="below">Below the target</option>
+        </select>
+        <label for="targetPrice">Target price (US dollars):</label>
+        <input id="targetPrice" type="number" step="0.01" min="0"/>
       </div>
       <div class="panel">
         <label for="soundUpload">Upload Custom Sound:</label>
         <input accept="audio/*" id="soundUpload" type="file"/>
+        <p class="muted" id="soundStatus">No custom sound. A loud beep will play.</p>
         <label for="alertDuration">Sound Duration:</label>
         <select id="alertDuration">
           <option value="5">5 minutes</option>
@@ -110,16 +127,18 @@
           <option value="30">30 minutes</option>
         </select>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button onclick="testSound()">Test Sound</button>
-          <button onclick="dismissAlerts()">Dismiss Alerts</button>
+          <button type="button" onclick="testSound()">Test Sound</button>
+          <button type="button" onclick="dismissAlerts()">Dismiss Alerts</button>
         </div>
       </div>
       <div class="panel">
-        <button onclick="addAsset()">Add Asset for Alerts</button>
+        <button type="button" id="addBtn" onclick="addAsset()">Add Asset for Alerts</button>
+        <p class="muted" id="addStatus"></p>
       </div>
       <div class="panel">
         <h2>Alert List</h2>
-        <ul id="alertList"></ul>
+        <p class="muted" id="pollStatus">Prices are checked every minute while this page is open.</p>
+        <ul id="alertList" style="list-style:none;padding:0;margin:0"></ul>
       </div>
       <!-- Footer with fallback -->
       <div class="footer">
@@ -131,6 +150,9 @@
   </div>
 
   <script>
+    /* Owner: Blind Art | Updated: 2026-12-14 14:45 CST
+       Alerts now really check prices (CoinGecko for crypto, Twelve Data for stocks),
+       are saved per account on this device, and ring until dismissed. */
     async function sha256(str){
       const enc=new TextEncoder();
       const buf=await crypto.subtle.digest('SHA-256',enc.encode(str));
@@ -145,12 +167,13 @@
     const clearSession=()=>{sessionStorage.removeItem(LS_SESSION);localStorage.removeItem(LS_SESSION);};
     const authRoot=document.getElementById('authRoot'), appRoot=document.getElementById('appRoot');
     const loginForm=document.getElementById('loginForm'), signupForm=document.getElementById('signupForm');
-    document.getElementById('tabLogin').onclick=()=>{loginForm.style.display='grid';signupForm.style.display='none';};
-    document.getElementById('tabSignup').onclick=()=>{signupForm.style.display='grid';loginForm.style.display='none';};
-    function showApp(e){authRoot.style.display='none';appRoot.style.display='block';
-      document.querySelector('.brand').textContent='Assets Alert • '+e;}
-    function showAuth(){appRoot.style.display='none';authRoot.style.display='grid';}
-    const sess=getSession(); if(sess) showApp(sess); else showAuth();
+    const tabLogin=document.getElementById('tabLogin'), tabSignup=document.getElementById('tabSignup');
+    tabLogin.onclick=()=>{loginForm.style.display='grid';signupForm.style.display='none';tabLogin.classList.add('active');tabSignup.classList.remove('active');};
+    tabSignup.onclick=()=>{signupForm.style.display='grid';loginForm.style.display='none';tabSignup.classList.add('active');tabLogin.classList.remove('active');};
+    let user=null;
+    function showApp(e){user=e;authRoot.style.display='none';appRoot.style.display='block';
+      document.querySelector('.brand').textContent='Assets Alert • '+e; loadAlerts(); renderAlerts(); startPolling();}
+    function showAuth(){user=null;stopPolling();appRoot.style.display='none';authRoot.style.display='grid';}
     signupForm.onsubmit=async e=>{
       e.preventDefault(); const em=signupEmail.value.trim().toLowerCase();
       if(!em.includes('@')) return alert('Enter valid email');
@@ -164,17 +187,129 @@
       if(await sha256(loginPassword.value)!==u[em].pwHash) return alert('Incorrect password');
       setSession(em,rememberMe.checked); showApp(em);
     };
-    logoutBtn.onclick=()=>{clearSession();showAuth();};
-    function addAsset(){
-      const v=assetInput.value.trim(); if(!v) return alert("Please enter a crypto address or stock symbol.");
-      const li=document.createElement("li"); li.textContent=`ALERT SET FOR: ${v}`;
-      alertList.appendChild(li); assetInput.value="";
+    logoutBtn.onclick=()=>{dismissAlerts(true);clearSession();showAuth();};
+
+    /* ---------- Saved alerts (per account, this device) ---------- */
+    let alerts=[];
+    const alertsKey=()=>'aa_alerts_v2_'+user;
+    function loadAlerts(){ try{ alerts=JSON.parse(localStorage.getItem(alertsKey())||'[]'); }catch(_){ alerts=[]; } }
+    function saveAlerts(){ try{ localStorage.setItem(alertsKey(),JSON.stringify(alerts)); }catch(_){} }
+    const TD_KEY='aa_twelvedata_key_v1';
+    tdKey.value=localStorage.getItem(TD_KEY)||'';
+    tdKey.onchange=()=>localStorage.setItem(TD_KEY,tdKey.value.trim());
+    assetType.onchange=()=>{ stockKeyBox.style.display = assetType.value==='stock' ? 'block' : 'none'; };
+    const money=v=>'$'+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:v<1?6:2});
+
+    function renderAlerts(){
+      alertList.innerHTML='';
+      if(!alerts.length){ alertList.innerHTML='<li class="muted">No alerts yet.</li>'; return; }
+      alerts.forEach((a,i)=>{
+        const li=document.createElement('li');
+        li.style.cssText='border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0';
+        const now=a.lastPrice!=null?money(a.lastPrice):'checking…';
+        const state=a.triggered?'<b>TARGET HIT</b>':'watching';
+        li.innerHTML=`<div style="font-size:1.1rem"><b>${a.name}</b> (${a.type})</div>
+          <div>Alert when ${a.direction} ${money(a.target)} • Now: ${now} • ${state}</div>
+          ${a.error?`<div class="muted">${a.error}</div>`:''}`;
+        const row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+        if(a.triggered){ const r=document.createElement('button'); r.type='button'; r.textContent='Watch again';
+          r.onclick=()=>{a.triggered=false;saveAlerts();renderAlerts();}; row.appendChild(r); }
+        const d=document.createElement('button'); d.type='button'; d.textContent='Remove';
+        d.onclick=()=>{alerts.splice(i,1);saveAlerts();renderAlerts();}; row.appendChild(d);
+        li.appendChild(row); alertList.appendChild(li);
+      });
     }
-    function testSound(){
-      if(!soundUpload.files.length) return alert("Please upload a sound file first.");
-      new Audio(URL.createObjectURL(soundUpload.files[0])).play();
+
+    async function addAsset(){
+      const v=assetInput.value.trim(); const t=parseFloat(targetPrice.value);
+      if(!v) return alert("Please enter a crypto name or stock symbol.");
+      if(!(t>0)) return alert("Please enter a target price.");
+      addStatus.textContent='Looking it up…';
+      try{
+        let a;
+        if(assetType.value==='crypto'){
+          const r=await fetch('https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(v));
+          const j=await r.json(); const c=(j.coins||[])[0];
+          if(!c){ addStatus.textContent='No coin found for "'+v+'". Try its full name, like bitcoin.'; return; }
+          a={type:'crypto',id:c.id,name:c.name+' ('+String(c.symbol).toUpperCase()+')'};
+        }else{
+          if(!(localStorage.getItem(TD_KEY)||tdKey.value.trim())){ addStatus.textContent='Stocks need a Twelve Data key. Enter it above.'; return; }
+          localStorage.setItem(TD_KEY,tdKey.value.trim());
+          a={type:'stock',id:v.toUpperCase(),name:v.toUpperCase()};
+        }
+        Object.assign(a,{target:t,direction:direction.value,triggered:false,lastPrice:null,added:Date.now()});
+        alerts.unshift(a); saveAlerts(); renderAlerts();
+        assetInput.value=''; targetPrice.value=''; addStatus.textContent='Added '+a.name+'.';
+        if('Notification' in window && Notification.permission==='default') Notification.requestPermission();
+        checkPrices();
+      }catch(e){ addStatus.textContent='Could not reach the price service. Check the internet and try again.'; }
     }
-    function dismissAlerts(){alert("Alerts dismissed.");}
+
+    /* ---------- Price checking ---------- */
+    let pollTimer=null;
+    function startPolling(){ stopPolling(); checkPrices(); pollTimer=setInterval(checkPrices,60000); }
+    function stopPolling(){ if(pollTimer) clearInterval(pollTimer); pollTimer=null; }
+    async function checkPrices(){
+      if(!user || !alerts.length) return;
+      const hits=[];
+      const crypto=alerts.filter(a=>a.type==='crypto'&&!a.triggered);
+      if(crypto.length){
+        try{
+          const ids=[...new Set(crypto.map(a=>a.id))].join(',');
+          const j=await (await fetch('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&ids='+encodeURIComponent(ids))).json();
+          crypto.forEach(a=>{ const p=j[a.id]&&j[a.id].usd; if(p!=null){ a.lastPrice=p; a.error=''; if(crossed(a,p)) hits.push(a);} else a.error='No price right now.'; });
+        }catch(_){ crypto.forEach(a=>a.error='Could not reach CoinGecko. Will try again.'); }
+      }
+      const key=localStorage.getItem(TD_KEY)||'';
+      for(const a of alerts.filter(a=>a.type==='stock'&&!a.triggered)){
+        if(!key){ a.error='Add your Twelve Data key to check stocks.'; continue; }
+        try{
+          const j=await (await fetch('https://api.twelvedata.com/price?symbol='+encodeURIComponent(a.id)+'&apikey='+encodeURIComponent(key))).json();
+          const p=parseFloat(j.price);
+          if(p>0){ a.lastPrice=p; a.error=''; if(crossed(a,p)) hits.push(a); } else a.error=j.message||'No price right now.';
+        }catch(_){ a.error='Could not reach Twelve Data. Will try again.'; }
+      }
+      hits.forEach(a=>a.triggered=true);
+      saveAlerts(); renderAlerts();
+      pollStatus.textContent='Last checked '+new Date().toLocaleTimeString()+'. Checks every minute while this page is open.';
+      if(hits.length) ring(hits);
+    }
+    const crossed=(a,p)=> a.direction==='above' ? p>=a.target : p<=a.target;
+
+    /* ---------- Sound ---------- */
+    let customSoundUrl=null, ringStop=null, beepCtx=null, beepTimer=null, audioEl=null;
+    soundUpload.onchange=()=>{ if(soundUpload.files.length){ if(customSoundUrl) URL.revokeObjectURL(customSoundUrl);
+      customSoundUrl=URL.createObjectURL(soundUpload.files[0]); soundStatus.textContent='Using: '+soundUpload.files[0].name+' (choose it again after reloading the page).'; } };
+    function startSound(){
+      stopSound();
+      if(customSoundUrl){ audioEl=new Audio(customSoundUrl); audioEl.loop=true; audioEl.play().catch(()=>beep()); }
+      else beep();
+    }
+    function beep(){
+      try{
+        beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)();
+        const once=()=>{ const o=beepCtx.createOscillator(), g=beepCtx.createGain();
+          o.type='square'; o.frequency.value=880; g.gain.value=0.25; o.connect(g); g.connect(beepCtx.destination);
+          o.start(); o.stop(beepCtx.currentTime+0.4); };
+        once(); beepTimer=setInterval(once,900);
+      }catch(_){}
+    }
+    function stopSound(){
+      if(audioEl){ audioEl.pause(); audioEl=null; }
+      if(beepTimer){ clearInterval(beepTimer); beepTimer=null; }
+    }
+    function ring(hits){
+      const names=hits.map(a=>a.name+' is now '+money(a.lastPrice)).join(', ');
+      startSound();
+      if(ringStop) clearTimeout(ringStop);
+      ringStop=setTimeout(stopSound, Number(alertDuration.value)*60000);
+      if('Notification' in window && Notification.permission==='granted'){ try{ new Notification('Assets Alert: target hit',{body:names}); }catch(_){} }
+      addStatus.textContent='TARGET HIT: '+names+'. Tap Dismiss Alerts to stop the sound.';
+    }
+    function testSound(){ startSound(); if(ringStop) clearTimeout(ringStop); ringStop=setTimeout(stopSound,5000); }
+    function dismissAlerts(quiet){ stopSound(); if(ringStop) clearTimeout(ringStop); ringStop=null; if(!quiet) addStatus.textContent='Alerts dismissed.'; }
+
+    const sess=getSession(); if(sess) showApp(sess); else showAuth();
   </script>
 </body>
 </html>

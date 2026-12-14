@@ -4,8 +4,9 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Blind_Art Admin — Mint Console</title>
+<!-- Owner: Blind Art | Updated: 2026-12-14 14:40 CST: fixed code error, gray buttons, removed batch mint (not in live contract) -->
 <style>
-  :root{--bg:#000;--panel:#111;--text:#fff;--muted:#b3b3b3;--border:#333;--accent:#b00020}
+  :root{--bg:#000;--panel:#111;--text:#fff;--muted:#b3b3b3;--border:#333;--accent:#5a5a5a}
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif;padding:18px;margin:0}
   h1{font-size:24px;margin:0 0 8px}
@@ -14,7 +15,7 @@
   .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
   label{font-size:14px;color:#e8e8e8}
   input,select,textarea{background:#0b0b0b;border:1px solid var(--border);color:#fff;border-radius:10px;padding:10px;width:100%}
-  button{background:var(--accent);color:#fff;border:1px solid #7c0b1a;border-radius:10px;padding:10px 14px;cursor:pointer}
+  button{background:var(--accent);color:#fff;border:1px solid #777;border-radius:10px;padding:10px 14px;cursor:pointer}
   button.secondary{background:#1e1e1e;border-color:#444}
   .inline{display:flex;gap:8px;flex-wrap:wrap}
   .muted{color:var(--muted)}
@@ -80,10 +81,9 @@
     </div>
     <div class="inline">
       <button id="btnMint">Mint</button>
-      <button id="btnMintBatch" class="secondary">Mint Batch (repeat same ID)</button>
     </div>
     <div class="muted" style="margin-top:6px">
-      <b>Batch:</b> repeats the selected ID <i>qty</i> times using <code>mintBatch(to, ids[], amounts[], 0x)</code>.
+      <b>Quantity</b> mints that many copies of the selected NFT in one transaction.
     </div>
   </div>
 
@@ -147,7 +147,6 @@ async function ensureEthers(){
 const CONTRACT = document.getElementById('contractAddr').textContent.trim();
 const ABI = [
   "function mint(address to,uint256 id,uint256 amount,bytes data) public",
-  "function mintBatch(address to,uint256[] ids,uint256[] amounts,bytes data) public",
   "function uri(uint256) view returns (string)",
   "event TransferSingle(address indexed operator,address indexed from,address indexed to,uint256 id,uint256 value)",
   "event TransferBatch(address indexed operator,address indexed from,address indexed to,uint256[] ids,uint256[] values)"
@@ -254,26 +253,6 @@ async function doMint(){
   }catch(e){ log("Mint error:", e.data?.message||e.message||e); }
 }
 
-async function doMintBatch(){
-  if(!await ensureEthers()) return;
-  try{
-    if(!signer) return alert("Connect wallet first.");
-    const to=document.getElementById('to').value.trim();
-    const id=parseInt(document.getElementById('tokenId').value,10);
-    const qty=Math.max(1, parseInt(document.getElementById('qty').value,10)||1);
-    if(!/^0x[0-9a-fA-F]{40}$/.test(to)) return alert("Enter a valid recipient address.");
-    const ids=Array(qty).fill(id);
-    const amts=Array(qty).fill(1);
-    const c=new ethers.Contract(CONTRACT,ABI,signer);
-    log(`MintBatch → to=${to} id=${id} repeat=${qty}`);
-    const tx=await c.mintBatch(to,ids,amts,"0x", ...(getValueWei()?[{value:getValueWei()}]:[]));
-    log(`Tx: ${tx.hash}  (open: ${polyscanTx(tx.hash)})`);
-    scanPreview.innerHTML = `<a target="_blank" href="${polyscanTx(tx.hash)}">${tx.hash.slice(0,10)}…</a>`;
-    const rc=await tx.wait();
-    log(`Confirmed in block ${rc.blockNumber}`);
-  }catch(e){ log("MintBatch error:", e.data?.message||e.message||e); }
-}
-
 async function doAirdrop(){
   if(!await ensureEthers()) return;
   try{
@@ -301,12 +280,12 @@ async function doAirdrop(){
 /* ---------- Diagnostics & utilities ---------- */
 async function testRpc(){
   try{
-    const r=await fetch("https://polygon-rpc.com",{method:"POST",headers:{'Content-Type':'application/json'},
+    const r=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{'Content-Type':'application/json'},
       body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_chainId",params:[]})});
     const j=await r.json();
-    document.getElementById('rpcStatus')?.textContent = j.result ? `OK chain ${parseInt(j.result,16)}` : 'Error';
+    const st=document.getElementById('rpcStatus'); if(st) st.textContent = j.result ? `OK chain ${parseInt(j.result,16)}` : 'Error';
     log("RPC test:", JSON.stringify(j));
-  }catch(e){ document.getElementById('rpcStatus')?.textContent='Error'; log("RPC error:", e.message||e); }
+  }catch(e){ const st=document.getElementById('rpcStatus'); if(st) st.textContent='Error'; log("RPC error:", e.message||e); }
 }
 function downloadLog(){ const blob=new Blob([logBuf],{type:"text/plain"}); const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download="mint_diagnostics.txt"; a.click(); }
@@ -318,7 +297,6 @@ document.getElementById('btnEnsure137').onclick = ensure137;
 document.getElementById('btnFill').onclick = fillMyAddr;
 
 document.getElementById('btnMint').onclick = doMint;
-document.getElementById('btnMintBatch').onclick = doMintBatch;
 
 document.getElementById('btnAirdrop').onclick = doAirdrop;
 document.getElementById('btnClearList').onclick = ()=>{ document.getElementById('airdropList').value=""; };

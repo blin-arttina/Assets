@@ -83,7 +83,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                     ) {
                         Surface(
                             shape = androidx.compose.foundation.shape.CircleShape,
-                            color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+                            color = if (active) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.secondary,
                             modifier = Modifier.fillMaxSize()
                         ) {}
                     }
@@ -92,7 +92,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
 
             Row(Modifier.fillMaxWidth().padding(16.dp)) {
                 if (pagerState.currentPage < pages.lastIndex) {
-                    TextButton(onClick = onFinished, modifier = Modifier.weight(1f)) { Text("Skip") }
+                    Button(onClick = onFinished, modifier = Modifier.weight(1f)) { Text("Skip") }
                     Button(
                         onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) } },
                         modifier = Modifier.weight(1f)

@@ -1,5 +1,10 @@
 package com.assetsalert.app.ui
 
+import android.app.NotificationManager
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -16,7 +21,6 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(viewModel: AssetsAlertViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val darkMode by viewModel.darkMode.collectAsState()
     val customSoundUri by viewModel.settings.customSoundUri.collectAsState(initial = null)
     var apiKeyInput by remember { mutableStateOf("") }
 
@@ -33,17 +37,44 @@ fun SettingsScreen(viewModel: AssetsAlertViewModel, onBack: () -> Unit) {
 
     Scaffold(topBar = {
         TopAppBar(title = { Text("Settings") }, navigationIcon = {
-            TextButton(onClick = onBack) { Text("Back") }
+            Button(onClick = onBack) { Text("Back") }
         })
     }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).padding(16.dp)) {
 
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text("Dark mode", modifier = Modifier.weight(1f))
-                Switch(checked = darkMode, onCheckedChange = { viewModel.setDarkMode(it) })
-            }
+            // Dark mode switch removed 2026-12-14 (Blind Art): the app is always dark.
 
-            Spacer(Modifier.height(24.dp))
+            // Full-screen alarm permission (Android 14+). Without it the "Target hit!"
+            // screen can't pop up over the lock screen, only a notification shows.
+            if (Build.VERSION.SDK_INT >= 34) {
+                val nm = context.getSystemService(NotificationManager::class.java)
+                var canFullScreen by remember { mutableStateOf(nm.canUseFullScreenIntent()) }
+                Text("Full-screen alarm", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (canFullScreen) "On: the alarm screen opens even when the tablet is locked."
+                    else "Off: turn this on so the alarm screen opens when a target is hit.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+                if (!canFullScreen) {
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+                                    .setData(Uri.parse("package:" + context.packageName))
+                            )
+                        }
+                    }) { Text("Turn on full-screen alarm") }
+                    LaunchedEffect(Unit) {
+                        while (true) {
+                            kotlinx.coroutines.delay(2000)
+                            canFullScreen = nm.canUseFullScreenIntent()
+                        }
+                    }
+                }
+                Spacer(Modifier.height(24.dp))
+            }
 
             Text("Alert sound", style = MaterialTheme.typography.titleMedium)
             Text(
@@ -53,12 +84,12 @@ fun SettingsScreen(viewModel: AssetsAlertViewModel, onBack: () -> Unit) {
             )
             Spacer(Modifier.height(8.dp))
             Row {
-                OutlinedButton(onClick = { soundPicker.launch(arrayOf("audio/*")) }) {
+                Button(onClick = { soundPicker.launch(arrayOf("audio/*")) }) {
                     Text("Choose audio file")
                 }
                 Spacer(Modifier.width(8.dp))
                 if (customSoundUri != null) {
-                    TextButton(onClick = { viewModel.setCustomSoundUri(null) }) { Text("Reset to default") }
+                    Button(onClick = { viewModel.setCustomSoundUri(null) }) { Text("Reset to default") }
                 }
             }
 

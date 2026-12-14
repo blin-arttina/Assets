@@ -21,23 +21,18 @@ class AlarmPlayer(private val context: Context) {
 
     fun start(customSoundUri: String?) {
         stop()
-        val uri: Uri = customSoundUri?.let { Uri.parse(it) }
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+        val defaultUri: Uri? = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 
-        player = MediaPlayer().apply {
-            setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-            )
-            setDataSource(context, uri)
-            isLooping = true
-            setVolume(0.2f, 0.2f)
-            prepare()
-            start()
+        // Fixed 2026-12-14 (Blind Art): if the custom sound was deleted or can't be
+        // opened, fall back to the device alarm sound instead of crashing silently.
+        val candidates = listOfNotNull(customSoundUri?.let { Uri.parse(it) }, defaultUri)
+        for (uri in candidates) {
+            player = runCatching { createPlayer(uri) }.getOrNull()
+            if (player != null) break
         }
+        if (player == null) return
 
         // Ramp from 20% -> 100% volume across the 5-30 minute window.
         rampJob = scope.launch {
@@ -52,6 +47,27 @@ class AlarmPlayer(private val context: Context) {
             // Auto stop at the 30 minute ceiling described in the product doc.
             delay(5 * 60 * 1000L)
             withContext(Dispatchers.Main) { stop() }
+        }
+    }
+
+    private fun createPlayer(uri: Uri): MediaPlayer {
+        val mp = MediaPlayer()
+        try {
+            mp.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            mp.setDataSource(context, uri)
+            mp.isLooping = true
+            mp.setVolume(0.2f, 0.2f)
+            mp.prepare()
+            mp.start()
+            return mp
+        } catch (e: Exception) {
+            mp.release()
+            throw e
         }
     }
 

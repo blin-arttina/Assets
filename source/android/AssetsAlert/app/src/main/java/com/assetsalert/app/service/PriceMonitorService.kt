@@ -21,6 +21,8 @@ class PriceMonitorService : Service() {
     private lateinit var settings: SettingsStore
     private lateinit var alarmPlayer: AlarmPlayer
     private var pollJob: Job? = null
+    // Fixed 2026-12-14 (Blind Art): one notification per triggered alert, all cleared by Stop.
+    private val shownAlertNotificationIds = mutableSetOf<Int>()
 
     override fun onCreate() {
         super.onCreate()
@@ -35,7 +37,12 @@ class PriceMonitorService : Service() {
         when (intent?.action) {
             ACTION_STOP_ALARM -> {
                 alarmPlayer.stop()
-                NotificationManagerCompat.from(this).cancel(ALERT_NOTIFICATION_ID)
+                val nm = NotificationManagerCompat.from(this)
+                synchronized(shownAlertNotificationIds) {
+                    shownAlertNotificationIds.forEach { nm.cancel(it) }
+                    shownAlertNotificationIds.clear()
+                }
+                nm.cancel(ALERT_NOTIFICATION_ID)
                 return START_STICKY
             }
             ACTION_STOP_SERVICE -> {
@@ -54,9 +61,23 @@ class PriceMonitorService : Service() {
             while (isActive) {
                 val results = runCatching { repository.pollAndCheck() }.getOrDefault(emptyList())
                 if (results.isNotEmpty()) handleTriggers(results)
+                updateMonitoringNotification()
                 val intervalSeconds = settings.currentPollIntervalSeconds().coerceAtLeast(10)
                 delay(intervalSeconds * 1000L)
             }
+        }
+    }
+
+    /** Fixed 2026-12-14 (Blind Art): show the real number of assets being watched. */
+    private suspend fun updateMonitoringNotification() {
+        val watching = runCatching {
+            repository.observeAlerts().first().count { it.isActive && !it.isTriggered }
+        }.getOrDefault(0)
+        runCatching {
+            NotificationManagerCompat.from(this).notify(
+                Notifications.MONITOR_NOTIFICATION_ID,
+                Notifications.monitoringNotification(this, watching)
+            )
         }
     }
 
@@ -71,10 +92,11 @@ class PriceMonitorService : Service() {
 
         val nm = NotificationManagerCompat.from(this)
         for (r in results) {
-            nm.notify(
-                ALERT_NOTIFICATION_ID,
-                Notifications.triggeredNotification(this, r.alert, r.currentPrice, stopPending)
-            )
+            val id = ALERT_NOTIFICATION_ID + (r.alert.id % 100000).toInt()
+            synchronized(shownAlertNotificationIds) { shownAlertNotificationIds += id }
+            runCatching {
+                nm.notify(id, Notifications.triggeredNotification(this, r.alert, r.currentPrice, stopPending))
+            }
         }
     }
 
