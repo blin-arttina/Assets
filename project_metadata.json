@@ -9,10 +9,11 @@
     "github.com/blin-arttina/Assets",
     "github.com/blin-arttina/Alert_project",
     "github.com/blin-arttina/alert",
-    "github.com/blin-arttina/AssetsAlert-android-project"
+    "github.com/blin-arttina/AssetsAlert-android-project",
+    "github.com/blin-arttina/Organizer-app"
   ],
   "note": "sha256 fingerprints prove each file is unchanged since this date.",
-  "file_count": 130,
+  "file_count": 133,
   "files": [
     {
       "path": ".github/workflows/build-android-apk.yml",
@@ -31,13 +32,13 @@
     },
     {
       "path": "PROJECT_NOTES.txt",
-      "bytes": 4121,
-      "sha256": "d593bff6ac170c1a02e0cf91e0ce312d92fe867201d7e51294c749ca2285df48"
+      "bytes": 4422,
+      "sha256": "a17c0bc7f1a5ef7621a2dddef80383901f917fadbc9372bd5b559d0fcce649c3"
     },
     {
       "path": "README.md",
-      "bytes": 3312,
-      "sha256": "ae1783bf55f5ed0b86563a4e2f36a8f5b64f6c3a7e782da23a70588c64f29062"
+      "bytes": 3372,
+      "sha256": "6ace1ebe1eb6bc30ff9137d979134f261240810328a3b8db6d408b37ac772744"
     },
     {
       "path": "USER_GUIDE.txt",
@@ -635,9 +636,24 @@
       "sha256": "c04cc325a2d5d21ebe5ba428da1730b83cba11195cc5ddf2a502027c6f0aab09"
     },
     {
+      "path": "source/blockchain/AssetsAlertNFT_COMPLETE_flattened.sol",
+      "bytes": 6972,
+      "sha256": "ede9e8c541844817484287ade73dcec8795bdc47aef4ac3c9cc88f3b84b0706c"
+    },
+    {
       "path": "source/blockchain/AssetsAlertNFT_INCOMPLETE.sol",
       "bytes": 2630,
       "sha256": "1249785dc353e23ff148c89edfd104c3bafc3ce77fee3505e498360e211d2176"
+    },
+    {
+      "path": "source/blockchain/verification/auto_verify.html",
+      "bytes": 8281,
+      "sha256": "670dc976937faa1c37b9d8aff913d6adee43bf1a8a9bc1ec3f4e7d88c0ba78fa"
+    },
+    {
+      "path": "source/blockchain/verification/sourcify_one_tap_verify.html",
+      "bytes": 9992,
+      "sha256": "4ac8e7d827a633ee57bdf40e9629689f9ca459e8eba538efd26425ba3da9ce63"
     },
     {
       "path": "source/web/admin.html",
@@ -661,5 +677,5 @@
     }
   ],
   "repository": "github.com/blin-arttina/Assets",
-  "updated": "2026-12-14T09:40:00-06:00"
+  "updated": "2026-12-14T13:55:00-06:00"
 }

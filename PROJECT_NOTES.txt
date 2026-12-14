@@ -56,18 +56,23 @@ FIXED:
   the pages expect. Every link was checked and works, except mint.html.
 
 PROBLEMS STILL OPEN (to-do):
-1. AssetsAlertNFT.sol is CUT OFF. It stops in the middle of a line at
-   line 65, before the mint functions and the main Assets Alert contract.
-   The full version needs to be found or rewritten before it can be used.
-   Renamed AssetsAlertNFT_INCOMPLETE.sol so nobody uses it by mistake.
+1. NFT CONTRACT - FOUND (2026-12-14). The complete contract was in the
+   Organizer-app repository. It is now source/blockchain/
+   AssetsAlertNFT_COMPLETE_flattened.sol (170 lines, ends properly).
+   The old cut-off copy is kept as AssetsAlertNFT_INCOMPLETE.sol.
+   The verification pages for contract 0xCdb25eb86266cAA0C175144eF4FB241A2F79390E
+   are in source/blockchain/verification.
+   MISMATCH TO FIX: the complete contract's mint takes 3 things
+   (to, id, amount), but admin.html sends 4 (to, id, amount, data).
+   The admin page will not mint with this contract until one of them
+   is changed. Check which contract is really deployed first.
 2. mint.html does not exist, but the home page and NFT showcase link to it.
 3. AssetsAlert-android-project (Dec 4) is the OLD version without the
    build fixes and is missing some icons. Don't build from it.
 4. archives/old_scripts/setup_project.sh rebuilds the OLD version. Running
    it would bring the build errors back. Don't run it.
 5. The admin page needs your NFT contract address on Polygon to mint.
-   The contract file is incomplete, so check which contract is actually
-   deployed before minting.
+   See item 1 about the mint mismatch.
 
 ============================================================
 LEFT OUT ON PURPOSE

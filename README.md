@@ -27,7 +27,7 @@ Assets Alert keeps track of Bitcoin, crypto and stock prices and sounds a loud a
 |---|---|
 | `source/android/AssetsAlert` | The Android app code. This is the version that built successfully. |
 | `source/web` | Website pages: home page, web app, NFT showcase, admin page |
-| `source/blockchain` | The NFT smart contract. **It is incomplete** (see PROJECT_NOTES.txt). |
+| `source/blockchain` | The NFT smart contract (complete copy) and its verification pages. See PROJECT_NOTES.txt about the mint mismatch with admin.html. |
 | `assets/images/nft` | The seven NFT mouse pictures |
 | `assets/images/branding` | Assets Alert logo, Blind Art logo, splash screen |
 | `assets/animations` | Animated emotes (A1 Skater, S1 Rapper) |
