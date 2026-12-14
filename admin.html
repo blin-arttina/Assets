@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Blind_Art Admin — Mint Console</title>
+<!-- Owner: Blind Art | Updated: 2026-12-14 14:40 CST: fixed code error, gray buttons, removed batch mint (not in live contract) -->
+<style>
+  :root{--bg:#000;--panel:#111;--text:#fff;--muted:#b3b3b3;--border:#333;--accent:#5a5a5a}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif;padding:18px;margin:0}
+  h1{font-size:24px;margin:0 0 8px}
+  h2{font-size:18px;margin:16px 0 8px}
+  .row{display:grid;gap:8px;margin:10px 0}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+  label{font-size:14px;color:#e8e8e8}
+  input,select,textarea{background:#0b0b0b;border:1px solid var(--border);color:#fff;border-radius:10px;padding:10px;width:100%}
+  button{background:var(--accent);color:#fff;border:1px solid #777;border-radius:10px;padding:10px 14px;cursor:pointer}
+  button.secondary{background:#1e1e1e;border-color:#444}
+  .inline{display:flex;gap:8px;flex-wrap:wrap}
+  .muted{color:var(--muted)}
+  #log{background:#050505;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap;min-height:140px;font-family:ui-monospace,Consolas,monospace;color:#9cff9c}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:6px;align-items:center}
+  a{color:#7ec8ff}
+  .warn{background:#141414;border:1px solid #444;border-radius:10px;padding:10px;margin:10px 0;color:#ffd27f}
+  .pill{background:#1d1d1d;border:1px solid #3a3a3a;border-radius:999px;padding:8px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+  <h1>Blind_Art Admin — Mint Console</h1>
+  <div class="muted">Contract: <b id="contractAddr">0xCdb25eb86266cAA0C175144eF4FB241A2F79390E</b> • Chain: <b>137 (Polygon)</b></div>
+
+  <div id="ethersHelp" class="warn" style="display:none">
+    <b>ethers.js didn’t load.</b> If you opened this locally, some wallets block CDNs.
+    Please upload to your site. Diagnostics below will show each CDN attempt.
+  </div>
+
+  <!-- Connect / Network -->
+  <div class="panel">
+    <h2>Wallet</h2>
+    <div class="inline">
+      <button id="btnConnect">Connect Wallet</button>
+      <button id="btnEnsure137" class="secondary">Switch to Polygon (137)</button>
+      <button id="btnFill" class="secondary">Fill My Address</button>
+    </div>
+    <div class="kv" style="margin-top:8px">
+      <div>Connected:</div><div id="who">—</div>
+      <div>Chain ID:</div><div id="chain">—</div>
+    </div>
+  </div>
+
+  <!-- Quick Presets -->
+  <div class="panel">
+    <h2>Quick Presets</h2>
+    <div class="inline" id="presetBar"><!-- buttons by JS --></div>
+    <div class="muted" style="margin-top:6px">
+      Presets set the NFT dropdown & Qty=1. To change which ID a preset uses, edit the <code>NFT_CATALOG</code> list below.
+    </div>
+  </div>
+
+  <!-- Mint controls -->
+  <div class="panel">
+    <h2>Mint</h2>
+    <div class="row">
+      <label>To Address</label>
+      <input id="to" placeholder="0x... (recipient)"/>
+    </div>
+    <div class="row">
+      <label>NFT</label>
+      <select id="tokenId"></select>
+    </div>
+    <div class="row inline">
+      <div style="flex:1">
+        <label>Quantity</label>
+        <input id="qty" type="number" min="1" value="1"/>
+      </div>
+      <div style="flex:1">
+        <label>Value (MATIC, optional)</label>
+        <input id="txValue" placeholder="e.g. 0.015 if mint costs MATIC"/>
+      </div>
+    </div>
+    <div class="inline">
+      <button id="btnMint">Mint</button>
+    </div>
+    <div class="muted" style="margin-top:6px">
+      <b>Quantity</b> mints that many copies of the selected NFT in one transaction.
+    </div>
+  </div>
+
+  <!-- Airdrop -->
+  <div class="panel">
+    <h2>Airdrop</h2>
+    <p class="muted">One line per recipient. Formats: <code>0xaddr</code> (uses selected ID, qty=1) •
+      <code>0xaddr ID</code> • <code>0xaddr ID QTY</code></p>
+    <textarea id="airdropList" rows="6" placeholder="0x1234... 1 1&#10;0xABCD... 5 2"></textarea>
+    <div class="inline" style="margin-top:8px">
+      <button id="btnAirdrop">Run Airdrop</button>
+      <button id="btnClearList" class="secondary">Clear</button>
+    </div>
+  </div>
+
+  <!-- Link NFT pictures (added 2026-12-14) -->
+  <div class="panel">
+    <h2>Link NFT Pictures</h2>
+    <p class="muted">Wallets show an NFT's picture and name only after it is linked to its data file.
+      This links all 7 NFTs to <code>https://blin-arttina.github.io/Assets/1.json</code> to <code>7.json</code>.
+      Your wallet will ask you to approve one transaction for each NFT that is not linked yet.</p>
+    <div class="inline">
+      <button id="btnCheckLinks" class="secondary">Check Links</button>
+      <button id="btnLinkAll">Link All 7 NFTs</button>
+    </div>
+    <div id="linkStatus" class="muted" style="margin-top:8px;white-space:pre-line">—</div>
+  </div>
+
+  <!-- Polygonscan Preview -->
+  <div class="panel">
+    <h2>Polygonscan Preview</h2>
+    <div class="kv small">
+      <div>Selected NFT:</div><div id="selPreview">—</div>
+      <div>Last Tx Link:</div><div id="scanPreview">— (appears after you mint)</div>
+    </div>
+  </div>
+
+  <!-- Diagnostics -->
+  <div class="panel">
+    <h2>Diagnostics</h2>
+    <div class="inline">
+      <button id="btnCopy" class="secondary">Copy</button>
+      <button id="btnDownload" class="secondary">Download</button>
+    </div>
+    <div id="log">Starting…</div>
+  </div>
+
+<script>
+/* ---------- Logging & helpers ---------- */
+let logBuf="";
+function log(...m){ const t=new Date().toLocaleTimeString(); logBuf+="["+t+"] "+m.join(" ")+"\n";
+  const el=document.getElementById('log'); el.textContent=logBuf; el.scrollTop=el.scrollHeight; }
+function showEthersHelp(){ document.getElementById('ethersHelp').style.display='block'; }
+
+/* ---------- ethers loader (multi-CDN) ---------- */
+const cdns=[
+  "https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js",
+  "https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js"
+];
+let cdnIndex=0;
+async function ensureEthers(){
+  if(window.ethers) return true;
+  return new Promise(res=>{
+    const url=cdns[cdnIndex++]; if(!url){ log("All CDN attempts failed."); showEthersHelp(); return res(false); }
+    const s=document.createElement('script'); s.src=url; s.async=true;
+    s.onload=()=>{ log("Loaded ethers.js from: "+url); res(true); };
+    s.onerror=()=>{ log("CDN failed: "+url); setTimeout(async()=>res(await ensureEthers()),150); };
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- Config ---------- */
+const CONTRACT = document.getElementById('contractAddr').textContent.trim();
+const ABI = [
+  "function mint(address to,uint256 id,uint256 amount,bytes data) public",
+  "function uri(uint256) view returns (string)",
+  "function setURI(uint256 id,string newuri)",
+  "function owner() view returns (address)",
+  "event TransferSingle(address indexed operator,address indexed from,address indexed to,uint256 id,uint256 value)",
+  "event TransferBatch(address indexed operator,address indexed from,address indexed to,uint256[] ids,uint256[] values)"
+];
+const SCAN_BASE = "https://polygonscan.com/tx/";
+
+/* ---------- NFT Catalog (edit this list if you ever need to change IDs) ---------- */
+const NFT_CATALOG = [
+  /* Confirmed by Blind Art 2026-12-14: these are the real token numbers. */
+  { id:1, code:"A1", label:"A1 — Skater Mouse" },
+  { id:2, code:"A2", label:"A2 — Beta Tester Mouse" },
+  { id:3, code:"A3", label:"A3 — Casual Mouse" },
+  { id:4, code:"A4", label:"A4 — Business Mouse" },
+  { id:5, code:"M1", label:"M1 — 3D Glasses Mouse" },
+  { id:6, code:"M2", label:"M2 — Miner Mouse" },
+  { id:7, code:"S1", label:"S1 — Rapper Mouse" }
+];
+
+/* Populate dropdown + presets */
+const dd=document.getElementById('tokenId');
+const bar=document.getElementById('presetBar');
+const selPreview=document.getElementById('selPreview');
+const scanPreview=document.getElementById('scanPreview');
+
+function updateSelectedPreview(){
+  const id=Number(dd.value);
+  const item = NFT_CATALOG.find(n=>n.id===id);
+  selPreview.textContent = item ? `${item.code} — id ${item.id}` : `id ${id}`;
+}
+
+NFT_CATALOG.forEach(n=>{
+  const o=document.createElement('option');
+  o.value=n.id; o.textContent=`${n.id} — ${n.label}`; dd.appendChild(o);
+
+  const b=document.createElement('button');
+  b.className='pill';
+  b.type='button';
+  b.textContent=n.code;
+  b.onclick=()=>{
+    dd.value=String(n.id);
+    document.getElementById('qty').value=1;
+    updateSelectedPreview();
+    scanPreview.textContent = "— (appears after you mint)";
+    log("Preset:", n.code, "→ id", n.id);
+  };
+  bar.appendChild(b);
+});
+dd.onchange = updateSelectedPreview;
+updateSelectedPreview();
+
+/* ---------- Wallet ---------- */
+let provider, signer, myAddr;
+/* Fixed 2026-12-14 (Blind Art): Brave Wallet on Android doesn't answer ethers'
+   automatic network detection ("could not detect network"). The page now asks the
+   wallet directly and tells ethers the network, so no detection is needed. */
+async function walletChainId(){
+  try{ return parseInt(await window.ethereum.request({method:"eth_chainId"}),16); }
+  catch(e){ log("Could not read wallet network:", e.message||e); return null; }
+}
+function makeProvider(chainId){
+  const net = chainId ? {chainId:chainId, name: chainId===137 ? "matic" : "chain-"+chainId} : "any";
+  return new ethers.providers.Web3Provider(window.ethereum, net);
+}
+async function showChain(){
+  const id = await walletChainId();
+  document.getElementById('chain').textContent = id===null ? "unknown" : id + (id===137 ? " (Polygon ✓)" : " (not Polygon)");
+  return id;
+}
+async function connect(){
+  if(!await ensureEthers()) return;
+  if(!window.ethereum){ log("No injected wallet found. Open this page in the browser that has your wallet."); return; }
+  try{
+    const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
+    if(!accounts || !accounts[0]){ log("Wallet did not share an account."); return; }
+    myAddr = ethers.utils.getAddress(accounts[0]);
+    const id = await showChain();
+    provider = makeProvider(id);
+    signer   = provider.getSigner(myAddr);
+    document.getElementById('who').textContent = myAddr;
+    log("Connected:", myAddr, "chain", id);
+    if(id!==137) log("Tap 'Switch to Polygon (137)' next.");
+  }catch(e){ log("Connect error:", e.message||e); }
+}
+async function ensure137(){
+  if(!window.ethereum) return;
+  try{
+    try{
+      await window.ethereum.request({ method:"wallet_switchEthereumChain", params:[{ chainId:"0x89" }] });
+    }catch(err){
+      if(err && (err.code===4902 || /unrecognized|not added|unknown chain/i.test(err.message||""))){
+        log("Polygon not in wallet yet. Adding it…");
+        await window.ethereum.request({ method:"wallet_addEthereumChain", params:[{
+          chainId:"0x89", chainName:"Polygon Mainnet",
+          nativeCurrency:{ name:"POL", symbol:"POL", decimals:18 },
+          rpcUrls:["https://polygon-bor-rpc.publicnode.com"],
+          blockExplorerUrls:["https://polygonscan.com"] }] });
+      } else throw err;
+    }
+    const id = await showChain();
+    if(myAddr){ provider = makeProvider(id); signer = provider.getSigner(myAddr); }
+    log("Switched to chain", id);
+  }catch(e){ log("Switch chain error:", e.message||e); }
+}
+if(window.ethereum && window.ethereum.on){
+  window.ethereum.on('chainChanged', async ()=>{ const id=await showChain(); if(myAddr){ provider=makeProvider(id); signer=provider.getSigner(myAddr);} log("Wallet network changed to", id); });
+  window.ethereum.on('accountsChanged', acc=>{ if(acc&&acc[0]){ myAddr=ethers.utils.getAddress(acc[0]); document.getElementById('who').textContent=myAddr; if(provider) signer=provider.getSigner(myAddr); log("Account changed:", myAddr);} });
+}
+function fillMyAddr(){
+  if(!myAddr) return alert("Connect wallet first.");
+  document.getElementById('to').value = myAddr;
+}
+
+/* ---------- Actions ---------- */
+function getValueWei(){
+  const v=document.getElementById('txValue').value.trim();
+  if(!v) return undefined;
+  try{ return ethers.utils.parseEther(v); }catch(_){ return undefined; }
+}
+function polyscanTx(txhash){ return `${SCAN_BASE}${txhash}`; }
+
+async function doMint(){
+  if(!await ensureEthers()) return;
+  try{
+    if(!signer) return alert("Connect wallet first.");
+    const to=document.getElementById('to').value.trim();
+    const id=parseInt(document.getElementById('tokenId').value,10);
+    const qty=Math.max(1, parseInt(document.getElementById('qty').value,10)||1);
+    if(!/^0x[0-9a-fA-F]{40}$/.test(to)) return alert("Enter a valid recipient address.");
+    const c=new ethers.Contract(CONTRACT,ABI,signer);
+    log(`Mint → to=${to} id=${id} qty=${qty}`);
+    const tx=await c.mint(to,id,qty,"0x", ...(getValueWei()?[{value:getValueWei()}]:[]));
+    log(`Tx: ${tx.hash}  (open: ${polyscanTx(tx.hash)})`);
+    scanPreview.innerHTML = `<a target="_blank" href="${polyscanTx(tx.hash)}">${tx.hash.slice(0,10)}…</a>`;
+    const rc=await tx.wait();
+    log(`Confirmed in block ${rc.blockNumber}`);
+  }catch(e){ log("Mint error:", e.data?.message||e.message||e); }
+}
+
+async function doAirdrop(){
+  if(!await ensureEthers()) return;
+  try{
+    if(!signer) return alert("Connect wallet first.");
+    const selectedId=parseInt(document.getElementById('tokenId').value,10);
+    const lines=document.getElementById('airdropList').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    if(!lines.length) return alert("Paste one or more lines first.");
+    const c=new ethers.Contract(CONTRACT,ABI,signer);
+    for(let i=0;i<lines.length;i++){
+      const parts=lines[i].split(/\s+/);
+      const addr=parts[0];
+      const id= parts[1]?parseInt(parts[1],10):selectedId;
+      const qty=parts[2]?Math.max(1,parseInt(parts[2],10)):1;
+      if(!/^0x[0-9a-fA-F]{40}$/.test(addr)){ log(`Skip line ${i+1}: invalid address`); continue; }
+      log(`Airdrop → ${addr} id=${id} qty=${qty}`);
+      const tx=await c.mint(addr,id,qty,"0x");
+      log(`Tx: ${tx.hash}  (open: ${polyscanTx(tx.hash)})`);
+      scanPreview.innerHTML = `<a target="_blank" href="${polyscanTx(tx.hash)}">${tx.hash.slice(0,10)}…</a>`;
+      const rc=await tx.wait();
+      log(`Confirmed line ${i+1} in block ${rc.blockNumber}`);
+    }
+  }catch(e){ log("Airdrop error:", e.data?.message||e.message||e); }
+}
+
+/* ---------- Link NFT pictures (setURI) ---------- */
+const META_BASE = "https://blin-arttina.github.io/Assets/";
+const READ_RPC = "https://polygon-bor-rpc.publicnode.com";
+const linkStatus = document.getElementById('linkStatus');
+function readContract(){
+  return new ethers.Contract(CONTRACT, ABI, new ethers.providers.JsonRpcProvider(READ_RPC, 137));
+}
+async function checkLinks(){
+  if(!await ensureEthers()) return {};
+  const c = readContract(); const out = {}; const lines = [];
+  for(const n of NFT_CATALOG){
+    try{ out[n.id] = await c.uri(n.id); }catch(e){ out[n.id] = null; }
+    const want = `${META_BASE}${n.id}.json`;
+    lines.push(`${n.id} ${n.code}: ` + (out[n.id] === want ? "linked ✓" : (out[n.id] ? "linked to another address" : "not linked yet")));
+  }
+  linkStatus.textContent = lines.join("\n");
+  log("Checked links");
+  return out;
+}
+async function linkAll(){
+  if(!await ensureEthers()) return;
+  if(!signer) return alert("Connect wallet first.");
+  try{
+    const cid = await walletChainId();
+    if(cid !== 137) return alert("Switch to Polygon (137) first.");
+    const c = new ethers.Contract(CONTRACT, ABI, signer);
+    const owner = await readContract().owner();
+    if(owner.toLowerCase() !== myAddr.toLowerCase())
+      return alert("Only the contract owner can link pictures. Connect the owner wallet " + owner);
+    const current = await checkLinks();
+    for(const n of NFT_CATALOG){
+      const want = `${META_BASE}${n.id}.json`;
+      if(current[n.id] === want){ log(`${n.code} already linked`); continue; }
+      log(`Linking ${n.code} (id ${n.id}) → ${want}`);
+      const tx = await c.setURI(n.id, want);
+      log(`Tx: ${tx.hash}  (open: ${polyscanTx(tx.hash)})`);
+      scanPreview.innerHTML = `<a target="_blank" href="${polyscanTx(tx.hash)}">${tx.hash.slice(0,10)}…</a>`;
+      await tx.wait();
+      log(`${n.code} linked`);
+    }
+    await checkLinks();
+    log("All done. Wallets and marketplaces may take a while to refresh pictures.");
+  }catch(e){ log("Link error:", e.data?.message||e.message||e); }
+}
+
+/* ---------- Diagnostics & utilities ---------- */
+async function testRpc(){
+  try{
+    const r=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_chainId",params:[]})});
+    const j=await r.json();
+    const st=document.getElementById('rpcStatus'); if(st) st.textContent = j.result ? `OK chain ${parseInt(j.result,16)}` : 'Error';
+    log("RPC test:", JSON.stringify(j));
+  }catch(e){ const st=document.getElementById('rpcStatus'); if(st) st.textContent='Error'; log("RPC error:", e.message||e); }
+}
+function downloadLog(){ const blob=new Blob([logBuf],{type:"text/plain"}); const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="mint_diagnostics.txt"; a.click(); }
+async function copyLog(){ try{ await navigator.clipboard.writeText(logBuf); log("Diagnostics copied"); }catch(e){ log("Copy failed:", e.message||e); } }
+
+/* ---------- Wire up ---------- */
+document.getElementById('btnConnect').onclick = connect;
+document.getElementById('btnEnsure137').onclick = ensure137;
+document.getElementById('btnFill').onclick = fillMyAddr;
+
+document.getElementById('btnMint').onclick = doMint;
+
+document.getElementById('btnAirdrop').onclick = doAirdrop;
+document.getElementById('btnClearList').onclick = ()=>{ document.getElementById('airdropList').value=""; };
+
+document.getElementById('btnCheckLinks').onclick = checkLinks;
+document.getElementById('btnLinkAll').onclick = linkAll;
+document.getElementById('btnCopy').onclick = copyLog;
+document.getElementById('btnDownload').onclick = downloadLog;
+
+/* Try to load ethers immediately & detect preauthorized accounts */
+ensureEthers().then(ok=>{ if(!ok) showEthersHelp(); });
+if(window.ethereum){
+  window.ethereum.request({method:"eth_accounts"})
+    .then(acc=>{ if(acc && acc[0]){ log("Pre-authorized account detected."); } })
+    .catch(()=>{});
+}
+</script>
+</body>
+</html>

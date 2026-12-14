@@ -1,0 +1,28 @@
+{
+  "name": "Business Mouse",
+  "description": "A rare NFT given to premium supporters of the Assets Alert project.",
+  "image": "https://blin-arttina.github.io/Assets/A4.png",
+  "external_url": "https://blin-arttina.github.io/Assets/nft_showcase.html",
+  "attributes": [
+    {
+      "trait_type": "Code",
+      "value": "A4"
+    },
+    {
+      "trait_type": "Token ID",
+      "value": 4
+    },
+    {
+      "trait_type": "How to get",
+      "value": "Premium (50 MATIC)"
+    },
+    {
+      "trait_type": "Limit",
+      "value": "100,000"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "Blind Art"
+    }
+  ]
+}
