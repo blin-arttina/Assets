@@ -657,8 +657,8 @@
     },
     {
       "path": "source/web/admin.html",
-      "bytes": 16619,
-      "sha256": "cfdefae83dc9aac6786d3e90656125286e4d51baa8e0ff3116b284a0e567f56e"
+      "bytes": 18532,
+      "sha256": "1b63e69a06b57a7bdc7fd358957bc32070108208b5bbb57a89c8cac344862373"
     },
     {
       "path": "source/web/assets_alert_web_app.html",
@@ -682,5 +682,5 @@
     }
   ],
   "repository": "github.com/blin-arttina/Assets",
-  "updated": "2026-12-14T14:30:00-06:00"
+  "updated": "2026-12-14T16:20:00-06:00"
 }

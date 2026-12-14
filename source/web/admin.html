@@ -214,28 +214,60 @@ updateSelectedPreview();
 
 /* ---------- Wallet ---------- */
 let provider, signer, myAddr;
+/* Fixed 2026-12-14 (Blind Art): Brave Wallet on Android doesn't answer ethers'
+   automatic network detection ("could not detect network"). The page now asks the
+   wallet directly and tells ethers the network, so no detection is needed. */
+async function walletChainId(){
+  try{ return parseInt(await window.ethereum.request({method:"eth_chainId"}),16); }
+  catch(e){ log("Could not read wallet network:", e.message||e); return null; }
+}
+function makeProvider(chainId){
+  const net = chainId ? {chainId:chainId, name: chainId===137 ? "matic" : "chain-"+chainId} : "any";
+  return new ethers.providers.Web3Provider(window.ethereum, net);
+}
+async function showChain(){
+  const id = await walletChainId();
+  document.getElementById('chain').textContent = id===null ? "unknown" : id + (id===137 ? " (Polygon ✓)" : " (not Polygon)");
+  return id;
+}
 async function connect(){
   if(!await ensureEthers()) return;
-  if(!window.ethereum){ log("No injected wallet found."); return; }
+  if(!window.ethereum){ log("No injected wallet found. Open this page in the browser that has your wallet."); return; }
   try{
-    await window.ethereum.request({method:"eth_requestAccounts"});
-    provider = new ethers.providers.Web3Provider(window.ethereum);
-    signer   = provider.getSigner();
-    myAddr   = await signer.getAddress();
-    const net = await provider.getNetwork();
+    const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
+    if(!accounts || !accounts[0]){ log("Wallet did not share an account."); return; }
+    myAddr = ethers.utils.getAddress(accounts[0]);
+    const id = await showChain();
+    provider = makeProvider(id);
+    signer   = provider.getSigner(myAddr);
     document.getElementById('who').textContent = myAddr;
-    document.getElementById('chain').textContent = net.chainId;
-    log("Connected:", myAddr, "chain", net.chainId);
+    log("Connected:", myAddr, "chain", id);
+    if(id!==137) log("Tap 'Switch to Polygon (137)' next.");
   }catch(e){ log("Connect error:", e.message||e); }
 }
 async function ensure137(){
   if(!window.ethereum) return;
   try{
-    await window.ethereum.request({ method:"wallet_switchEthereumChain", params:[{ chainId:"0x89" }] });
-    const net = await (provider||new ethers.providers.Web3Provider(window.ethereum)).getNetwork();
-    document.getElementById('chain').textContent = net.chainId;
-    log("Switched to chain", net.chainId);
+    try{
+      await window.ethereum.request({ method:"wallet_switchEthereumChain", params:[{ chainId:"0x89" }] });
+    }catch(err){
+      if(err && (err.code===4902 || /unrecognized|not added|unknown chain/i.test(err.message||""))){
+        log("Polygon not in wallet yet. Adding it…");
+        await window.ethereum.request({ method:"wallet_addEthereumChain", params:[{
+          chainId:"0x89", chainName:"Polygon Mainnet",
+          nativeCurrency:{ name:"POL", symbol:"POL", decimals:18 },
+          rpcUrls:["https://polygon-bor-rpc.publicnode.com"],
+          blockExplorerUrls:["https://polygonscan.com"] }] });
+      } else throw err;
+    }
+    const id = await showChain();
+    if(myAddr){ provider = makeProvider(id); signer = provider.getSigner(myAddr); }
+    log("Switched to chain", id);
   }catch(e){ log("Switch chain error:", e.message||e); }
+}
+if(window.ethereum && window.ethereum.on){
+  window.ethereum.on('chainChanged', async ()=>{ const id=await showChain(); if(myAddr){ provider=makeProvider(id); signer=provider.getSigner(myAddr);} log("Wallet network changed to", id); });
+  window.ethereum.on('accountsChanged', acc=>{ if(acc&&acc[0]){ myAddr=ethers.utils.getAddress(acc[0]); document.getElementById('who').textContent=myAddr; if(provider) signer=provider.getSigner(myAddr); log("Account changed:", myAddr);} });
 }
 function fillMyAddr(){
   if(!myAddr) return alert("Connect wallet first.");
@@ -315,8 +347,8 @@ async function linkAll(){
   if(!await ensureEthers()) return;
   if(!signer) return alert("Connect wallet first.");
   try{
-    const net = await signer.provider.getNetwork();
-    if(net.chainId !== 137) return alert("Switch to Polygon (137) first.");
+    const cid = await walletChainId();
+    if(cid !== 137) return alert("Switch to Polygon (137) first.");
     const c = new ethers.Contract(CONTRACT, ABI, signer);
     const owner = await readContract().owner();
     if(owner.toLowerCase() !== myAddr.toLowerCase())
