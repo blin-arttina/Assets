@@ -109,8 +109,13 @@ LIVE NFT CONTRACT (checked on Polygon 2026-12-14)
   1=A1 Skater, 2=A2 Beta Tester, 3=A3 Casual, 4=A4 Business,
   5=M1 3D Glasses, 6=M2 Miner, 7=S1 Rapper. admin.html and all NFT data
   files now use this. NFT data links are 1.json to 7.json on the website.
-- To show pictures in wallets: admin.html > Link NFT Pictures >
-  Link All 7 NFTs (owner wallet, one approval per NFT). Dry run passed.
+- DONE 2026-12-15 08:11 CST: all 7 NFTs linked on-chain (setURI) to
+  https://blin-arttina.github.io/Assets/1.json ... 7.json, using Trust Wallet's
+  browser. Checked: every link, data file and picture loads.
+  Last link tx: 0xd575d15e6c82d045ef76435ff61942f752f4a71d39a40958234c16a241798330
+- Brave Wallet on the Android tablet can't be used for this: it holds an old
+  custom "polygon mainet" network using polygon-rpc.com (shut down, answers 401),
+  and Brave Android won't edit or remove it. Use Trust Wallet's browser instead.
 
 ============================================================
 LEFT OUT ON PURPOSE
